@@ -608,6 +608,82 @@ body.legal-open{overflow:hidden}
   .good.scent{grid-column:span 1;flex-direction:column}
 }
 
+/* ============================================================
+   결제 안내(무통장 입금) · 시범 체험 · 쇼핑몰 링크
+   ============================================================ */
+.pay-head{margin-top:4px}
+.pay-total{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;border-bottom:1px dashed var(--line-gold);padding-bottom:9px;margin-bottom:7px}
+.pay-total .k{font-size:11.5px;color:var(--ink-3)}
+.pay-total .num{margin-left:auto;font-family:var(--serif);font-size:24px;color:var(--green);letter-spacing:-.02em}
+.pay-total .save{width:100%;font-size:10.5px;color:var(--gold)}
+.pay-list{display:flex;flex-direction:column;gap:2px}
+.pay-row{display:flex;align-items:baseline;gap:7px;font-size:12px;color:var(--ink-2);padding:4px 0;border-bottom:1px solid var(--line-2)}
+.pay-row:last-child{border-bottom:0}
+.pay-row .no{color:var(--gold);font-size:11px;width:15px;flex:0 0 15px}
+.pay-row .nm{flex:1;min-width:0}
+.pay-row .pr{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+.pay-acts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.pay-acts .tag{cursor:pointer;font-family:var(--sans);border:1px solid var(--line-gold)}
+.pay-acts .tag.plain{background:transparent;border-color:var(--line)}
+
+.pay-bank{margin-top:12px}
+.pb-cap{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.acct{border:1px solid var(--line-gold);border-radius:13px;background:linear-gradient(180deg,rgba(195,163,92,.10),rgba(255,253,247,.85));padding:10px 12px}
+.acct-row{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid rgba(165,131,60,.14);font-size:12.5px}
+.acct-row:last-child{border-bottom:0}
+.acct-row .k{width:62px;flex:0 0 62px;font-size:10.5px;color:var(--ink-3);letter-spacing:.02em}
+.acct-row b{color:var(--green);font-weight:700}
+.acct-row b.num{font-family:var(--serif);font-size:16.5px;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.acct-row b.gold{color:var(--gold);font-size:18px}
+.acct-row .copy{margin-left:auto;padding:5px 10px;border-radius:8px;border:1px solid var(--line-gold);background:rgba(255,253,247,.9);color:var(--gold);font-size:11px;font-weight:700;cursor:pointer;font-family:var(--sans)}
+.acct-row .copy:active{transform:translateY(1px)}
+.pay-cta{display:flex;flex-direction:column;gap:7px;margin-top:11px}
+.pay-sub{display:flex;gap:6px}
+.pay-sub .btn{flex:1;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center}
+.link{border:0;background:none;padding:0;color:var(--gold);font-size:inherit;font-family:inherit;text-decoration:underline;cursor:pointer}
+
+/* 시범 체험 */
+.trial{margin-top:14px;border:1px dashed var(--line-gold);border-radius:16px;padding:14px;
+  background:linear-gradient(150deg,rgba(195,163,92,.15),rgba(255,253,247,.92) 62%)}
+.t-top{display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.t-flag{font-size:10px;font-weight:800;letter-spacing:.06em;color:#7d6224;background:rgba(195,163,92,.3);border:1px solid var(--line-gold);border-radius:999px;padding:3px 9px}
+.t-free{margin-left:auto;font-size:10.5px;color:var(--ink-3)}
+.t-tt{display:block;font-family:var(--serif);font-size:14.5px;color:var(--green);margin-bottom:3px}
+.t-note{font-size:11.5px;color:var(--ink-3);line-height:1.6;margin:0 0 10px}
+.trial .btn{width:100%}
+.t-code{margin-top:9px;border-top:1px solid rgba(165,131,60,.2);padding-top:8px}
+.t-code summary{font-size:11.5px;color:var(--gold);font-weight:600;cursor:pointer;list-style:none}
+.t-code summary::-webkit-details-marker{display:none}
+.t-code summary::before{content:"＋ ";font-weight:700}
+.t-code[open] summary::before{content:"－ "}
+.t-code .in{display:flex;gap:6px;margin-top:8px}
+.t-code input{flex:1;min-width:0;padding:10px 11px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-family:var(--sans);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
+.t-code input:focus{outline:none;border-color:var(--line-gold);box-shadow:0 0 0 3px rgba(195,163,92,.16)}
+.t-code .btn{width:auto;flex:0 0 auto;padding:10px 16px}
+.t-hint{font-size:10.5px;color:var(--ink-3);margin:7px 0 0;line-height:1.5}
+
+/* 결과 화면 결제 안내 링크 */
+.pay-links{margin-left:auto;display:flex;gap:5px}
+.pay-links .tag{cursor:pointer;border:1px solid var(--line-gold)}
+
+/* 쇼핑몰 연결 (굿즈) */
+.good.live{border-color:var(--line-gold);background:linear-gradient(160deg,rgba(195,163,92,.10),var(--card) 55%)}
+.gshop{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;margin-top:6px;padding:6px 9px;border-radius:9px;
+  border:1px solid var(--line-gold);background:rgba(195,163,92,.14);color:var(--green);
+  font-size:10.8px;font-weight:700;text-decoration:none;line-height:1.25}
+.gshop b{color:var(--gold);font-weight:800}
+.gshop::after{content:"↗";font-size:10px;color:var(--gold)}
+.gshop.ghost{background:transparent;color:var(--ink-3);font-weight:600;font-size:10.2px}
+.galso{display:flex;flex-direction:column;gap:2px;margin-top:5px}
+.galso a{font-size:10px;color:var(--ink-3);text-decoration:none;line-height:1.4}
+.galso a::before{content:"· ";color:var(--gold)}
+.dlinks{display:flex;flex-direction:column;gap:5px;margin-top:8px;width:100%}
+.dlink{display:flex;align-items:baseline;gap:6px;padding:7px 9px;border-radius:9px;border:1px solid var(--line-2);
+  background:rgba(255,253,247,.9);text-decoration:none;font-size:10.8px;color:var(--green);line-height:1.35}
+.dlink b{font-weight:700;flex:1;min-width:0}
+.dlink span{color:var(--gold);font-weight:700;white-space:nowrap;font-size:10.2px}
+.dlink::after{content:"↗";font-size:9.5px;color:var(--gold)}
+
 </style>
 </head>
 <body>
@@ -841,9 +917,24 @@ body.legal-open{overflow:hidden}
       <span class="n" id="sumPrice">1,500원</span>
     </div>
 
-    <button class="btn" onclick="submitStep3()">결과 보기</button>
+    <button class="btn" onclick="submitStep3()">결제하고 결과 보기</button>
     <div class="row" style="margin-top:10px"><button class="btn ghost small" onclick="go('step2')">← 이전</button></div>
-    <p class="note center" style="margin-top:12px">담은 금액으로 결제하시면 선택한 결과가 열립니다.<br>결제는 주문 단계에서 진행되며, 결과는 결제 확인 후 바로 보실 수 있습니다.</p>
+    <p class="note center" style="margin-top:12px">담은 금액으로 결제하시면 선택한 결과가 열립니다.<br>다음 화면에서 무통장 입금 계좌와 결제 안내를 확인하실 수 있습니다.</p>
+  </section>
+
+  <!-- ================= 결제 안내 ================= -->
+  <section id="screen-pay" class="screen">
+    <div class="brandbar">
+      <img data-logo alt="세렌디라이프 로고">
+      <div class="bt"><b>SERENDI LIFE</b><span>세렌디라이프</span></div>
+      <div class="step">결제</div>
+    </div>
+    <div class="progress"><i style="width:100%"></i></div>
+
+    <h2>결제하고 결과 열기</h2>
+    <p class="small dim" style="margin-bottom:10px">담으신 메뉴와 금액을 확인하고 아래 계좌로 입금해 주세요.</p>
+
+    <div id="payBody"></div>
   </section>
 
   <!-- ================= 결과 ================= -->
@@ -1684,6 +1775,60 @@ function analyzeAll(input, answers, basis){
   return { chart, score, one, basis, answers, input };
 }
 
+
+</script>
+<script>
+/* ============================================================
+   SERENDI LIFE — 쇼핑몰(카페24 serendilife.kr) 실물 상품 · 입금 계좌 · 시범 운영 스위치
+   ============================================================ */
+/* ★★ 시범 운영 스위치 ★★
+   정식 유료 오픈 때 TRIAL.enabled 를 false 로 바꾸면
+   결제 화면의 '시범 체험' 안내·체험 코드 입력이 모두 사라지고,
+   체험 코드로도 결과가 열리지 않습니다. (그 밖의 화면은 그대로) */
+const TRIAL = {
+  enabled: true,
+  code: 'SERENDI',                       // 체험 코드 (대소문자 구분 없음)
+  title: '오늘 저녁 시범 사용 중',
+  note: '써 보시고 불편한 점을 알려 주세요. 시범 기간 동안 열어 둡니다.',
+  codeHint: '체험 코드를 받으셨다면 여기에 넣어 주세요.'
+};
+
+/* 무통장 입금 계좌 (2026-11-29 기준) */
+const BANK = {
+  bank: '케이뱅크',
+  account: '100-161-007771',
+  holder: '이채영',
+  tel: '010-7116-9888',
+  telHref: 'tel:01071169888',
+  hours: '평일 10:00~17:00'
+};
+
+/* 카페24 세렌디라이프 상품 (2026-11-29 등록 · 바로구매 URL 검증 완료) */
+const SHOP = {
+  home: 'https://serendilife.kr',
+  full:  { no: 36, name: '행운 설계도 오행 사주 진단 (전체 9종 패키지)', price: 25000 },
+  basic: { no: 37, name: '행운 설계도 오행 체크 (기본 진단)', price: 1500 },
+  /* 오행 원석 팔찌 — 판매가 68,000원 (소비자가 108,000원) */
+  bracelets: [
+    { el: 0, no: 31, name: '오행 목(木) 딥그린 천연 원석 팔찌',   price: 68000, list: 108000 },
+    { el: 1, no: 32, name: '오행 화(火) 루비 레드 천연 원석 팔찌', price: 68000, list: 108000 },
+    { el: 2, no: 33, name: '오행 토(土) 앰버 옐로우 천연 원석 팔찌', price: 68000, list: 108000 },
+    { el: 4, no: 34, name: '오행 수(水) 터쿼이즈 블루 천연 원석 팔찌', price: 68000, list: 108000 },
+    { el: 4, no: 35, name: '오행 수(水) 아쿠아 블루 스타피쉬 원석 팔찌', price: 68000, list: 108000 },
+    { el: 4, no: 41, name: '오행 수(水) 블랙 오닉스 천연 원석 팔찌', price: 68000, list: 108000 }
+  ],
+  /* 오행 보완 석고 방향제 3종 — 5가지 오행 색으로 맞춤 제작 */
+  diffusers: [
+    { id: 'owl',   no: 38, name: '오행 행운 부엉이 차량용 석고 방향제', price: 8000,  use: '차량용', short: '오행 부엉이 방향제' },
+    { id: 'heart', no: 39, name: '오행 커플 하트 테이블 석고 방향제',   price: 10000, use: '선물포장', short: '오행 커플 하트 방향제' },
+    { id: 'paw',   no: 40, name: '오행 강아지 발바닥 차량용 석고 방향제', price: 8000, use: '차량용', short: '강아지 발바닥 방향제' }
+  ]
+};
+function shopURL(no){ return `https://serendilife.kr/surl/O/${no}`; }
+/* 부족한 오행에 맞는 원석 팔찌 (금(金)은 아직 등록 상품 없음 → null) */
+function braceletFor(el){
+  return SHOP.bracelets.filter(b => b.el === el);
+}
 
 </script>
 <script>
@@ -3661,18 +3806,30 @@ function renderCare(a){
     </details>`).join('');
   const goodsOpen = (typeof state === 'undefined') || state.preview || state.plan === 'full'
     || (state.selected && state.selected.indexOf('care') >= 0);
+  /* 부족한 오행에 맞는 원석 팔찌 — 금(金)은 아직 등록 상품이 없어 쇼핑몰로 잇는다 */
+  const brs = braceletFor(w);
+  const br0 = brs[0];
+  const brRest = brs.slice(1);
+  const braceletLink = br0
+    ? `<a class="gshop" href="${shopURL(br0.no)}" target="_blank" rel="noopener"><b>${won(br0.price)}</b> 쇼핑몰 보기</a>
+       ${brRest.length ? `<div class="galso">${brRest.map(b => `<a href="${shopURL(b.no)}" target="_blank" rel="noopener">${b.name.replace('오행 수(水) ', '')}</a>`).join('')}</div>` : ''}`
+    : `<a class="gshop ghost" href="${SHOP.home}" target="_blank" rel="noopener">${EL[w]}(${ELH[w]}) 팔찌는 준비 중 · 쇼핑몰 보기</a>`;
+  const diffuserLinks = SHOP.diffusers.map(d =>
+    `<a class="dlink" href="${shopURL(d.no)}" target="_blank" rel="noopener"><b>${d.short}</b><span>${won(d.price)} · ${d.use}</span></a>`).join('');
   const goodsInner = `
     <div class="goods">
       <div class="good"><div class="gi">✉</div><div class="gk">POUCH</div><div class="gn">${g.pouch}</div><div class="gd">${g.pouchD}</div></div>
       <div class="good"><div class="gi">⌂</div><div class="gk">BAG</div><div class="gn">${g.bag}</div><div class="gd">${g.bagD}</div></div>
       <div class="good"><div class="gi">▤</div><div class="gk">WALLET</div><div class="gn">${g.wallet}</div><div class="gd">${g.walletD}</div></div>
       <div class="good"><div class="gi">✎</div><div class="gk">DIARY</div><div class="gn">${g.diary}</div><div class="gd">${g.diaryD}</div></div>
-      <div class="good"><div class="gi">◯</div><div class="gk">BRACELET</div><div class="gn">${g.bracelet}</div><div class="gd">${g.braceletD}</div></div>
+      <div class="good live"><div class="gi">◯</div><div class="gk">BRACELET</div><div class="gn">${br0 ? br0.name.replace(`오행 ${EL[w]}(${ELH[w]}) `, '') : g.bracelet}</div><div class="gd">${br0 ? '천연 원석 · 오행 맞춤' : g.braceletD}</div>${braceletLink}</div>
       <div class="good"><div class="gi">◇</div><div class="gk">NECKLACE</div><div class="gn">${g.necklace}</div><div class="gd">${g.necklaceD}</div></div>
       <div class="good scent"><div class="gi">❋</div>
-        <div><div class="gk">DIFFUSER · 오행 보완 향</div><div class="gn">${g.scent}</div>
+        <div>
+          <div class="gk">DIFFUSER · 오행 보완 석고 방향제</div><div class="gn">${g.scent}</div>
           <div class="scent-notes">${g.notes.map(n => `<span>${n}</span>`).join('')}</div>
           <div class="gd" style="margin-top:6px">${g.why}</div>
+          <div class="dlinks">${diffuserLinks}</div>
         </div>
       </div>
     </div>`;
@@ -3684,7 +3841,7 @@ function renderCare(a){
          </div>
          <p class="small dim" style="margin:0 0 4px">부족한 ${EL[w]}(${ELH[w]})의 색·소재·향으로 고른 구성입니다. 하나만 골라도 충분합니다.</p>
          ${goodsInner}
-         <p class="note" style="margin:8px 0 0">향은 오행 보완 디퓨저로, 색·재질은 ${EL[w]}의 기운에 맞춘 세렌디라이프 제품군입니다. 가격·재고는 정식 출시 시 안내합니다.</p>
+         <p class="note" style="margin:8px 0 0">향은 오행 보완 석고 방향제(부엉이·하트·발바닥)로 5가지 오행 색 맞춤 제작하고, 팔찌는 천연 원석으로 만듭니다. <b>쇼핑몰에서 보기</b>를 누르면 세렌디라이프 실물 상품으로 바로 이어집니다.</p>
        </div>`
     : `<div class="lockbox" style="min-height:210px">
          <div class="behind">${goodsInner}</div>
@@ -3749,6 +3906,7 @@ function renderResult(a){
   }).join('');
 
   const previewOn = (typeof state !== 'undefined') && state.preview;
+  const trialOn = (typeof state !== 'undefined') && state.trial;
   const plan = (typeof state !== 'undefined') ? (state.plan || 'cart') : 'full';
   const full = plan === 'full';
   const sel = (typeof state !== 'undefined') ? (state.selected || []) : MENUS.map(m => m.id);
@@ -3768,13 +3926,16 @@ function renderResult(a){
       </div>
     </div>
     <div class="card tight" style="margin-top:12px">
-      <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:7px">
-        <div class="small" style="font-weight:700;color:var(--green)">${previewOn ? '전체 미리보기 중' : (full ? '전체 9종 패키지 열람 중' : `개별 선택 ${sel.length}종 열람 중`)}</div>
-        <button class="tag gold" style="margin-left:auto;cursor:pointer;font-family:var(--sans)" onclick="go('step3')">선택 바꾸기</button>
+      <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:7px;flex-wrap:wrap">
+        <div class="small" style="font-weight:700;color:var(--green)">${previewOn ? (trialOn ? '시범 체험 중 · 9종 전체 열람' : '전체 미리보기 중') : (full ? '전체 9종 패키지 열람 중' : `개별 선택 ${sel.length}종 열람 중`)}</div>
+        <span class="pay-links">
+          <button class="tag plain" style="font-family:var(--sans)" onclick="go('pay')">결제 안내</button>
+          <button class="tag gold" style="font-family:var(--sans)" onclick="go('step3')">선택 바꾸기</button>
+        </span>
       </div>
       <div class="chips" style="margin:0">${navChips}</div>
       <p class="note" style="margin:8px 0 0">${previewOn
-        ? '잠금이 모두 해제된 테스트 화면입니다. 실제 결제는 일어나지 않습니다.'
+        ? (trialOn ? '오늘 저녁 시범 사용 기간이라 9가지가 모두 열렸습니다. 사용해 보시고 불편한 점을 알려 주세요.' : '잠금이 모두 해제된 테스트 화면입니다. 실제 결제는 일어나지 않습니다.')
         : (full ? `9가지 전부 열람 · ${won(sum)} (개별 ${won(FULL_SUM)} 대비 ${won(FULL_SAVE)} 절약)` : `담은 ${sel.length}종 ${won(sum)} · 열지 않은 결과는 잠금으로 남습니다.`)}</p>
     </div>
     <div class="row" style="margin:10px 0 2px">
@@ -3850,6 +4011,7 @@ const state = {
   plan: 'cart',
   selected: ['ohaeng'],
   preview: false,
+  trial: false,
   analysis: null
 };
 const $ = id => document.getElementById(id);
@@ -3870,6 +4032,7 @@ function go(name){
   if (el) el.classList.add('active');
   window.scrollTo({ top: 0, behavior: 'auto' });
   if (name === 'step3') renderPicker();
+  if (name === 'pay') renderPay();
 }
 
 function fillSelect(sel, from, to, fmt, value){
@@ -4034,6 +4197,7 @@ function renderPicker(){
 function setPlan(p){
   state.plan = p;
   state.preview = false;          // 플랜을 바꾸면 미리보기(테스트용)는 끈다
+  state.trial = false;
   if (p === 'cart' && state.selected.length === 0) state.selected = ['ohaeng'];
   renderPicker();
   if (p === 'full') toast(`전체 9종 패키지 · ${won(FULL_PRICE)}. 9가지가 모두 열립니다.`);
@@ -4081,10 +4245,7 @@ function submitStep3(){
     toast('결과를 보려면 한 가지 이상 담아 주세요.');
     return;
   }
-  $('resultBody').innerHTML = '';
-  state.analysis = null;
-  buildAndRender(true);
-  go('result');
+  go('pay');
 }
 
 /* ---------- 결과 ---------- */
@@ -4100,6 +4261,7 @@ function buildAndRender(scrollTop){
 
 function togglePreview(){
   state.preview = !state.preview;
+  state.trial = false;
   buildAndRender();
   const sw = $('swPreview'); if (sw) sw.setAttribute('aria-pressed', String(state.preview));
   toast(state.preview ? '전체 미리보기 — 9가지 결과를 모두 열었습니다.' : '미리보기를 껐습니다. 담은 메뉴만 열립니다.');
@@ -4108,6 +4270,7 @@ function togglePreview(){
 function enablePreview(){
   if (!state.preview){
     state.preview = true;
+    state.trial = false;
     buildAndRender();
     toast('전체 미리보기로 모든 결과를 열었습니다.');
   } else {
@@ -4134,6 +4297,7 @@ function restart(){
   state.plan = 'cart';
   state.selected = ['ohaeng'];
   state.preview = false;
+  state.trial = false;
   document.querySelectorAll('.q .opt').forEach(o => o.setAttribute('aria-pressed', 'false'));
   $('resultBody').innerHTML = '';
   const sw = $('swPreview3'); if (sw) sw.setAttribute('aria-pressed', 'false');
@@ -4217,6 +4381,155 @@ if (typeof document !== 'undefined'){
 }
 if (typeof globalThis !== 'undefined'){
   globalThis.SERENDI = { computeChart, analyzeAll, buildReport, renderResult, state, tojeongOf, yearFortune, sibseong, strengthOf, pickYongsin, guiinOf, loveOf, wealthOf, careerOf };
+}
+
+</script>
+<script>
+/* ============================================================
+   SERENDI LIFE — 결제 안내(무통장 입금) · 시범 체험 화면
+   시범 운영 스위치는 src/shop.js 의 TRIAL.enabled 하나로 켜고 끕니다.
+   ============================================================ */
+
+function payItems(){
+  if (typeof state === 'undefined') return { rows: [], total: FULL_PRICE, label: '전체 9종 패키지' };
+  if (state.plan === 'full'){
+    return {
+      rows: MENUS.map(m => ({ no: m.no, name: m.name, price: m.price })),
+      total: FULL_PRICE,
+      label: '전체 9종 올인원 패키지',
+      save: FULL_SAVE
+    };
+  }
+  const ids = state.selected || [];
+  const rows = MENUS.filter(m => ids.indexOf(m.id) >= 0).map(m => ({ no: m.no, name: m.name, price: m.price }));
+  return { rows, total: cartSum(ids), label: `개별 선택 ${rows.length}종` };
+}
+
+function shopOrderLink(){
+  const full = (typeof state === 'undefined') || state.plan === 'full';
+  const onlyBasic = !full && state.selected.length === 1 && state.selected[0] === 'ohaeng';
+  const p = onlyBasic ? SHOP.basic : SHOP.full;
+  return { url: shopURL(p.no), name: p.name, price: p.price, full: !onlyBasic, onlyBasic };
+}
+
+function renderPay(){
+  const box = $('payBody');
+  if (!box) return;
+  const it = payItems();
+  const full = (typeof state !== 'undefined') && state.plan === 'full';
+  const shop = shopOrderLink();
+  const rows = it.rows.map(r => `<div class="pay-row">
+      <span class="no">${r.no}</span><span class="nm">${r.name}</span><span class="pr">${won(r.price)}</span>
+    </div>`).join('');
+  const trialHTML = TRIAL.enabled ? `
+    <div class="trial" id="trialBox">
+      <div class="t-top"><span class="t-flag">${TRIAL.title}</span><span class="t-free">체험 무료</span></div>
+      <b class="t-tt">결제 없이 9가지 결과를 먼저 보세요</b>
+      <p class="t-note">${TRIAL.note}</p>
+      <button class="btn gold small" id="trialBtn" onclick="openTrialPreview()">시범 체험으로 결과 미리보기 (9종 전체)</button>
+      <details class="t-code">
+        <summary>체험 코드로 열기</summary>
+        <div class="in">
+          <input id="trialCode" type="text" inputmode="latin" autocomplete="off" autocapitalize="characters"
+                 placeholder="체험 코드" aria-label="체험 코드" onkeydown="if(event.key==='Enter'){event.preventDefault();submitTrialCode();}">
+          <button class="btn small" type="button" onclick="submitTrialCode()">확인</button>
+        </div>
+        <p class="t-hint">${TRIAL.codeHint}</p>
+      </details>
+    </div>` : '';
+  box.innerHTML = `
+    <div class="card tight pay-head">
+      <div class="pay-total">
+        <span class="k">${it.label}</span>
+        <b class="num">${won(it.total)}</b>
+        ${it.save ? `<span class="save">개별 합산 ${won(FULL_SUM)} → ${won(it.save)} 할인</span>` : ''}
+      </div>
+      <div class="pay-list">${rows}</div>
+      <div class="pay-acts">
+        <button class="tag plain" type="button" onclick="go('step3')">← 선택 바꾸기</button>
+        ${TRIAL.enabled ? `<button class="tag gold" type="button" onclick="document.getElementById('trialBtn').scrollIntoView({block:'center',behavior:'smooth'})">시범 체험으로 먼저 보기 ↓</button>` : ''}
+      </div>
+    </div>
+
+    <div class="card pay-bank">
+      <div class="pb-cap"><span class="badge">무통장 입금</span><span class="small dim">${BANK.bank} · 예금주 ${BANK.holder}</span></div>
+      <div class="acct">
+        <div class="acct-row"><span class="k">은행</span><b>${BANK.bank}</b></div>
+        <div class="acct-row"><span class="k">계좌번호</span><b class="num">${BANK.account}</b>
+          <button class="copy" type="button" onclick="copyAccount()" aria-label="계좌번호 복사">복사</button></div>
+        <div class="acct-row"><span class="k">예금주</span><b>${BANK.holder}</b></div>
+        <div class="acct-row"><span class="k">입금 금액</span><b class="num gold">${won(it.total)}</b></div>
+      </div>
+      <p class="note">입금자명은 신청하실 때 적으신 이름으로 넣어 주세요. 입금이 확인되면 결과 열람 링크를 문자로 보내 드립니다.</p>
+      <div class="pay-cta">
+        <button class="btn" type="button" onclick="openPaidResult()">입금했어요 · 결과 열기</button>
+        <div class="pay-sub">
+          <a class="btn ghost small" href="${shop.url}" target="_blank" rel="noopener">카페24 카드 주문</a>
+          <a class="btn ghost small" href="${BANK.telHref}">문의 ${BANK.tel}</a>
+        </div>
+      </div>
+      <p class="note center" style="margin:8px 0 0">카드 주문은 카페24 <b>${shop.name}</b>(${won(shop.price)})으로 이어집니다.${!shop.onlyBasic && !full ? ' 개별 메뉴는 무통장 입금으로 신청해 주세요.' : ''}<br>문의 ${BANK.tel} · ${BANK.hours}</p>
+    </div>
+
+    ${trialHTML}
+
+    <div class="row" style="margin-top:12px"><button class="btn ghost small" type="button" onclick="go('step3')">← 이전</button></div>
+    <p class="note center" style="margin-top:10px">결제·환불 기준은 <button class="link" type="button" onclick="openLegal('refund')">환불·청약철회 안내</button>를 확인해 주세요.</p>
+  `;
+}
+
+/* 계좌번호 복사 — 클립보드 API가 막힌 환경(파일로 열기 등)에서는 예비 방식 */
+function copyAccount(){
+  const text = BANK.account;
+  const done = () => toast(`${BANK.bank} ${text} 를 복사했습니다.`);
+  const fallback = () => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (ok) done(); else toast(`계좌번호 ${text} · 길게 눌러 복사해 주세요.`);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(fallback);
+  } else fallback();
+}
+
+/* 시범 체험 — 결제 없이 9종 전체 열람 */
+function openTrialPreview(){
+  if (!TRIAL.enabled){ toast('시범 체험이 종료되었습니다.'); return; }
+  state.trial = true;
+  state.preview = true;
+  buildAndRender(true);
+  go('result');
+  toast('시범 체험으로 9가지 결과를 모두 열었습니다.');
+}
+
+function submitTrialCode(){
+  if (!TRIAL.enabled){ toast('시범 체험이 종료되었습니다.'); return; }
+  const el = $('trialCode');
+  const v = (el ? el.value : '').trim().toUpperCase();
+  if (!v){ toast('체험 코드를 입력해 주세요.'); return; }
+  if (v === String(TRIAL.code).toUpperCase()){
+    openTrialPreview();
+  } else {
+    toast('체험 코드가 맞지 않습니다. 다시 확인해 주세요.');
+    if (el){ el.focus(); el.select(); }
+  }
+}
+
+/* 무통장 입금 후 결과 열기 (시범 운영 중에는 입금 확인 전에도 바로 열림) */
+function openPaidResult(){
+  state.trial = false;
+  state.preview = false;
+  buildAndRender(true);
+  go('result');
+  toast('입금 확인 후 열람 권한이 부여됩니다. 시범 운영 중에는 지금 바로 열람됩니다.');
 }
 
 </script>
