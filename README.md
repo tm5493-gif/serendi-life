@@ -3,7 +3,7 @@
 `index.html` 한 파일로 동작하는 모바일 퍼스트 웹앱입니다. 서버·인터넷 없이 브라우저에서 바로 열립니다(외부 요청 0건).
 
 - **실행**: `app/serendi-life/index.html` 을 Chrome/Safari에서 열기 (파일 더블클릭, 또는 휴대폰으로 전송 후 열기)
-- **크기**: 약 353KB · 단일 HTML/CSS/JS, 로고는 base64 data URI로 내장
+- **크기**: 약 323KB · 단일 HTML/CSS/JS, 로고는 base64 data URI로 내장
 - **동기화본**: `app/luck-blueprint/index.html` 도 같은 파일입니다(이전 프로토타입은 `index-legacy-행운설계도.html`)
 
 ## 1. 화면 흐름
@@ -136,7 +136,7 @@
 app/serendi-life/
   index.html          ← 빌드 결과(단일 파일, 배포·열람용)
   build.py            ← src/ + 로고 → index.html 빌드
-  logo-360.png        ← 로고(흰 배경 투명 처리, 360px, 59KB)
+  logo-360.png        ← 로고(흰 배경 투명 처리, 정사각 360px, 37KB)
   src/
     style.css         아이보리·딥그린·골드 디자인 시스템
     body.html         화면 골격(표지·입력·질문·메뉴 담기·결과)
@@ -157,10 +157,10 @@ app/serendi-life/
 ### 빌드
 ```bash
 cd app/serendi-life
-python3 build.py          # src/ + attachments 로고 → index.html
+python3 build.py          # src/ + 확정 로고(downloads/serendilife-logo-en-v5.png) → index.html
 ```
 
-로고는 원본 JPEG(`attachments/2026-11-28/10409-0e635afb1636426c827a19bacee5321b.jpg`)의 흰 여백을 투명 처리한 뒤 360px PNG(128색)로 줄여 base64로 한 번만 embed합니다. 아이보리 배경 위에서 사각 흰 테두리 없이 얹히도록 하기 위한 선택입니다(JPEG는 흰 사각형이 남습니다).
+로고는 코코맘 님이 최종 확정한 영문 오행 로고 `downloads/serendilife-logo-en-v5.png`(1254×1254)를 씁니다. 흰 배경을 투명 처리하고(문턱값 12 — 흰 꽃잎 안쪽까지 뚫리지 않게), 내용 경계로 잘라 여백 4%의 정사각형으로 맞춘 뒤 360px PNG(128색)로 줄여 base64로 한 번만 embed합니다. 아이보리 배경 위에서 사각 흰 테두리 없이 얹히도록 하기 위한 선택입니다. 다른 로고로 바꿀 때는 `build.py`의 `LOGO_IN` 경로만 바꾸면 됩니다.
 
 ## 4. 알려진 한계
 
