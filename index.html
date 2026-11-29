@@ -3235,7 +3235,7 @@ function secWrap(id, inner, teaser){
            <b>${m.name} 결과는 아직 담기지 않았습니다</b>
            <span>지금은 ${planLabel()}입니다.<br>이 메뉴를 담으면${add} · 전체 패키지면 9가지 모두 열립니다.</span>
            <button class="btn small gold" onclick="addMenu('${id}')">이 메뉴 담기${add}</button>
-           <button class="btn small ghost" style="margin-top:6px" onclick="enablePreview()">전체 미리보기</button>
+           ${TRIAL.enabled ? `<button class="btn small ghost" style="margin-top:6px" onclick="enablePreview()">전체 미리보기</button>` : ''}
          </div></div>
        </div>`;
   return `<div class="sec ${open ? '' : 'locked-sec'}" id="s-${id}">
@@ -3920,10 +3920,10 @@ function renderResult(a){
     </div>
     <div class="sticky-tools">
       <div class="lab">현재 선택<b>${full ? `전체 패키지 · ${won(FULL_PRICE)}` : `개별 ${sel.length}개 · ${won(sum)}`}</b></div>
-      <div class="sw" style="display:flex;align-items:center;gap:7px">
+      ${TRIAL.enabled ? `<div class="sw" style="display:flex;align-items:center;gap:7px">
         <span style="font-size:10px;color:var(--ink-3);line-height:1.2;text-align:right">전체<br>미리보기</span>
         <button class="switch" id="swPreview" aria-pressed="${previewOn ? 'true' : 'false'}" onclick="togglePreview()" aria-label="전체 미리보기"></button>
-      </div>
+      </div>` : ''}
     </div>
     <div class="card tight" style="margin-top:12px">
       <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:7px;flex-wrap:wrap">
@@ -4235,6 +4235,7 @@ function addMenu(id){
 }
 
 function togglePreview3(){
+  if (typeof TRIAL !== 'undefined' && !TRIAL.enabled) return;
   state.preview = !state.preview;
   $('swPreview3').setAttribute('aria-pressed', String(state.preview));
   toast(state.preview ? '전체 미리보기가 켜졌습니다. 9가지가 모두 열립니다.' : '전체 미리보기를 껐습니다.');
@@ -4260,6 +4261,7 @@ function buildAndRender(scrollTop){
 }
 
 function togglePreview(){
+  if (typeof TRIAL !== 'undefined' && !TRIAL.enabled) return;
   state.preview = !state.preview;
   state.trial = false;
   buildAndRender();
@@ -4268,6 +4270,7 @@ function togglePreview(){
 }
 
 function enablePreview(){
+  if (typeof TRIAL !== 'undefined' && !TRIAL.enabled) return;
   if (!state.preview){
     state.preview = true;
     state.trial = false;
@@ -4307,6 +4310,12 @@ function restart(){
 /* ---------- 초기화 ---------- */
 function initUI(){
   document.querySelectorAll('img[data-logo]').forEach(img => { img.src = LOGO_SRC; });
+
+  /* 시범 운영 스위치가 꺼지면 '전체 미리보기'(무료 열람) 통로를 모두 닫는다 */
+  if (typeof TRIAL !== 'undefined' && !TRIAL.enabled){
+    const uc = document.querySelector('.unlock-card');
+    if (uc) uc.style.display = 'none';
+  }
 
   fillSelect($('selYear'), 1940, 2026, v => v + '년', 1970);
   fillSelect($('selMonth'), 1, 12, v => v + '월', 9);
