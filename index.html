@@ -662,6 +662,14 @@ body.legal-open{overflow:hidden}
 .t-code .btn{width:auto;flex:0 0 auto;padding:10px 16px}
 .t-hint{font-size:10.5px;color:var(--ink-3);margin:7px 0 0;line-height:1.5}
 
+/* 입금 확인 후 열람 코드 */
+.pay-code{margin-top:12px;border-color:var(--line-gold);background:linear-gradient(165deg,rgba(195,163,92,.10),var(--card) 58%)}
+.code-in{display:flex;gap:6px;margin-top:9px}
+.code-in input{flex:1;min-width:0;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-family:var(--sans);font-size:13.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+.code-in input::placeholder{letter-spacing:.04em;text-transform:none;color:var(--ink-3)}
+.code-in input:focus{outline:none;border-color:var(--line-gold);box-shadow:0 0 0 3px rgba(195,163,92,.16)}
+.code-in .btn{width:auto;flex:0 0 auto;padding:11px 16px}
+
 /* 결과 화면 결제 안내 링크 */
 .pay-links{margin-left:auto;display:flex;gap:5px}
 .pay-links .tag{cursor:pointer;border:1px solid var(--line-gold)}
@@ -1803,6 +1811,43 @@ const BANK = {
   hours: '평일 10:00~17:00'
 };
 
+/* ★★ 정식 열람 코드 ★★
+   무통장 입금을 확인한 뒤 손님에게 문자로 보내는 코드입니다.
+   코드마다 정해진 메뉴만 열리고, 대소문자·띄어쓰기·하이픈은 구분하지 않습니다.
+   (예: 'serendi-25', ' SERENDI25 ', 'Serendi 25' 모두 같은 코드)
+   상품을 바꿔 팔 때는 이 표만 고치면 결제 화면·입력 판정에 함께 반영됩니다. */
+const ACCESS_CODES = [
+  /* 전체 9종 올인원 패키지 25,000원 */
+  { code: 'SERENDI25', name: '전체 9종 올인원 패키지', price: 25000, plan: 'full' },
+  { code: 'FULL25000', name: '전체 9종 올인원 패키지', price: 25000, plan: 'full' },
+  /* 오행 체크 1,500원 */
+  { code: 'CHECK1500', name: '오행 체크', price: 1500, menus: ['ohaeng'] },
+  { code: 'OHAENG1500', name: '오행 체크', price: 1500, menus: ['ohaeng'] },
+  /* 3종 선택 13,500원 — 오행 체크 + 올해 운세 + 토정비결 */
+  { code: 'TRIO13500', name: '3종 선택 (오행 체크·올해 운세·토정비결)', price: 13500, menus: ['ohaeng', 'year26', 'tojeong'] },
+  { code: 'SERENDI3', name: '3종 선택 (오행 체크·올해 운세·토정비결)', price: 13500, menus: ['ohaeng', 'year26', 'tojeong'] },
+  /* 올해·내년 운세 12,000원 (각 6,000원) */
+  { code: 'YEAR12000', name: '올해·내년 운세 (2종)', price: 12000, menus: ['year26', 'year27'] },
+  { code: 'YEAR2026', name: '올해 운세', price: 6000, menus: ['year26'] },
+  { code: 'YEAR2027', name: '내년 운세', price: 6000, menus: ['year27'] },
+  /* 토정비결 6,000원 */
+  { code: 'TOJEONG6000', name: '토정비결', price: 6000, menus: ['tojeong'] },
+  /* 각론 4종 3,000원 */
+  { code: 'MONEY3000', name: '나의 재물운', price: 3000, menus: ['money'] },
+  { code: 'WORK3000', name: '나의 사업운', price: 3000, menus: ['work'] },
+  { code: 'LOVE3000', name: '나의 결혼운', price: 3000, menus: ['love'] },
+  { code: 'GUIIN3000', name: '나의 귀인운', price: 3000, menus: ['guiin'] },
+  /* 오행 보완법 5,000원 */
+  { code: 'CARE5000', name: '나의 오행 보완법', price: 5000, menus: ['care'] }
+];
+/* 대소문자·띄어쓰기·하이픈 제거해서 비교 */
+function normalizeCode(v){ return String(v == null ? '' : v).toUpperCase().replace(/[\s\-_]/g, ''); }
+function findAccessCode(v){
+  const k = normalizeCode(v);
+  if (!k) return null;
+  return ACCESS_CODES.filter(c => normalizeCode(c.code) === k)[0] || null;
+}
+
 /* 카페24 세렌디라이프 상품 (2026-11-29 등록 · 바로구매 URL 검증 완료) */
 const SHOP = {
   home: 'https://serendilife.kr',
@@ -2015,6 +2060,23 @@ function monthPillarsOf(year){
 function fmtMD(d){
   return d ? `${d.getUTCMonth() + 1}/${d.getUTCDate()}` : '';
 }
+/* 표시용 양력 구간 — 해를 넘기는 달은 끝 날짜에 연도를 붙인다(12/7~2027.1/5) */
+function fmtRange(m){
+  if (!m.start || !m.end) return '';
+  const sy = m.start.getUTCFullYear(), ey = m.end.getUTCFullYear();
+  return `${fmtMD(m.start)}~${ey !== sy ? ey + '.' : ''}${fmtMD(m.end)}`;
+}
+
+/* 절기월을 양력 달 이름으로 읽기 쉽게 바꾼 목록 (1월~12월)
+   1월 = 축월(소한~입춘, 전년 주기) · 2월 = 인월(입춘~경칩) … 12월 = 자월(대설~소한) */
+function calendarMonths(year){
+  const prev = monthPillarsOf(year - 1), cur = monthPillarsOf(year);
+  return [prev[11]].concat(cur.slice(0, 11)).map((m, i) => Object.assign({}, m, {
+    calMonth: i + 1,
+    label: `${i + 1}월`,
+    range: fmtRange(m)
+  }));
+}
 
 const GOD_YEAR = {
   비겁: { k:'나를 다시 세우는 해', t:'내 이름으로 결정하고 내 편을 다시 세우는 흐름입니다. 동료·경쟁·자기확신이 앞에 서고, 남에게 맞추던 자리가 줄어듭니다.' },
@@ -2116,8 +2178,8 @@ function yearFortune(a, year){
     yongLine = `${Y}의 기운에 용신 ${josa(yongEl, ['이','가'])} 없습니다. 운이 나쁘다는 뜻이 아니라, 채우는 일을 내가 챙겨야 한다는 뜻입니다.`;
   }
 
-  /* 월별 */
-  const months = monthPillarsOf(year).map(m => {
+  /* 월별 — 양력 1월~12월 순서 */
+  const months = calendarMonths(year).map(m => {
     const sc = periodScore(a, m.stem, m.branch);
     const mg = tenGod(ds, m.stem);
     const mgrp = GOD_GROUP[mg];
@@ -2125,8 +2187,8 @@ function yearFortune(a, year){
     const keyRel = relM[0];
     const rich = monthRich(a, m, sc, relM);
     return {
-      k: m.k, branch: m.branch, stem: m.stem, gz: CG[m.stem] + GJ[m.branch],
-      label: GJ[m.branch] + '월', range: fmtMD(m.start) + '~' + fmtMD(m.end),
+      k: m.k, calMonth: m.calMonth, branch: m.branch, stem: m.stem, gz: CG[m.stem] + GJ[m.branch],
+      label: m.label, range: m.range,
       start: m.start, end: m.end,
       god: mg, group: mgrp, score: sc, luck: luckOf(sc),
       keyRel, rels: relM,
@@ -3346,7 +3408,7 @@ function monthCalendar(list, title){
     <div class="mcal">
       <div class="mcal-h"><b>${y}년</b><span>${title || ''}</span></div>
       ${byYear[y].map(m => `<div class="mrow ${m.chance ? 'is-a' : m.caution ? 'is-c' : ''}">
-        <div class="mtop"><b>${m.gz}</b><span>${m.label}</span><span>${m.range}</span>
+        <div class="mtop"><b>${m.label}</b><span>${m.range}</span>
           ${m.chance ? '<span class="chip hit mini">기회</span>' : ''}${m.caution ? '<span class="chip warn mini">주의</span>' : ''}
           ${luckBadge(m.score)}</div>
         <div class="mtxt">${m.line}</div>
@@ -3409,7 +3471,7 @@ function yearSection(a, y, id){
     const isNow = (y === now.y && m.branch === now.branch);
     const past = m.end && m.end.getTime() < NOW.getTime() && !isNow;
     return `<div class="mrow ${m.luck === 'a' ? 'is-a' : m.luck === 'c' ? 'is-c' : ''}" style="${past ? 'opacity:.62' : ''}">
-      <div class="mtop"><b>${m.gz}</b><span>${m.label}</span><span>${m.range}</span>
+      <div class="mtop"><b>${m.label}</b><span>${m.range}</span>
         ${isNow ? '<span class="chip hit mini">지금</span>' : (past ? '<span class="chip mini">지난 달</span>' : '')}
         ${m.luck === 'a' ? '<span class="chip hit mini">기회</span>' : m.luck === 'c' ? '<span class="chip warn mini">주의</span>' : ''}
         ${luckBadge(m.score)}</div>
@@ -3431,14 +3493,14 @@ function yearSection(a, y, id){
   const inner = `
     <div class="year-hero">
       <div class="yh-top">
-        <span class="ganzhi">${f.gz}</span>
-        <span class="yr">${f.meta.han} · ${f.year}</span>
+        <span class="ganzhi">${f.year}년</span>
+        <span class="yr">${f.gz} · ${f.meta.han}</span>
         <span class="badge">${f.luckText}</span>
       </div>
       <div class="kv">
         <span>${f.meta.image}</span>
         <span>천간 ${CG[f.stem]} ${f.god}</span>
-        <span>월건 ${f.meta.mood}</span>
+        <span>이 해의 기운 ${f.meta.mood}</span>
       </div>
       <p>${f.stemLine}</p>
       <p>${f.branchLine}</p>
@@ -3466,8 +3528,8 @@ function yearSection(a, y, id){
     ${y === 2027 ? `<div class="card">
       <h3 style="font-size:15px;margin-bottom:6px">2027년 결단 캘린더</h3>
       <table class="tbl">
-        <thead><tr><th class="c">달</th><th>간지</th><th class="c">지수</th><th>이 달에 결정할 것</th></tr></thead>
-        <tbody>${s.top.map(m => `<tr><td class="c"><b>${m.label}</b></td><td class="gz">${m.gz}</td><td class="c">${m.score}</td><td>${m.doit}</td></tr>`).join('')}</tbody>
+        <thead><tr><th class="c">달</th><th class="c">지수</th><th>이 달에 결정할 것</th></tr></thead>
+        <tbody>${s.top.map(m => `<tr><td class="c"><b>${m.label}</b></td><td class="c">${m.score}</td><td>${m.doit}</td></tr>`).join('')}</tbody>
       </table>
       <p class="note" style="margin:8px 0 0">가장 힘이 실리는 세 달입니다. 계약·이직·이사·큰 지출처럼 되돌리기 어려운 결정은 이 달에 걸으십시오.</p>
     </div>
@@ -3505,9 +3567,9 @@ function renderWealth(a){
     <div class="card">
       <h3 style="font-size:15px;margin-bottom:6px">재물이 열리는 달</h3>
       <div class="chips">
-        ${w.timing.slice(0, 10).map(t => `<span class="chip hit">${t.y} ${t.m.label}(${t.m.gz}) ${t.m.score}</span>`).join('') || '<span class="chip">두드러진 달은 2027년 상반기 — 준비에 쓰십시오</span>'}
+        ${w.timing.slice(0, 10).map(t => `<span class="chip hit">${t.y}년 ${t.m.label} ${t.m.score}</span>`).join('') || '<span class="chip">두드러진 달은 2027년 상반기 — 준비에 쓰십시오</span>'}
       </div>
-      <p class="note" style="margin:8px 0 0">그 달의 간지에 재성·식상이 들어오고 흐름 지수가 55를 넘는 달만 골랐습니다. 계약·정산·수금·판매를 이 달에 모으십시오.</p>
+      <p class="note" style="margin:8px 0 0">그 달의 기운에 재성·식상이 들어오고 흐름 지수가 55를 넘는 달만 골랐습니다. 계약·정산·수금·판매를 이 달에 모으십시오.</p>
     </div>
     <div class="card">
       <div class="h" style="display:flex;align-items:baseline;gap:8px;margin-bottom:2px">
@@ -3515,7 +3577,7 @@ function renderWealth(a){
         <span class="small dim" style="margin-left:auto">월별 재물 지수</span>
       </div>
       ${monthCalendar(w.months, '재물 지수')}
-      <p class="note" style="margin:8px 0 0">월건에 재성·식상이 들어오는지, 원국과 충·합이 있는지를 합산한 값입니다. 지수가 높은 달에 수금·계약을, 낮은 달에 지출 점검을 두십시오.</p>
+      <p class="note" style="margin:8px 0 0">그 달의 기운에 재성·식상이 들어오는지, 원국과 충·합이 있는지를 합산한 값입니다. 지수가 높은 달에 수금·계약을, 낮은 달에 지출 점검을 두십시오.</p>
     </div>
     ${chanceCautionCard(w.months, '재물 — 기회인 달 · 주의할 달')}
     ${triadCard(w.triad, '돈은 사람과 몸에서도 옵니다')}
@@ -3551,7 +3613,7 @@ function renderCareer(a){
     </div>
     <div class="card">
       <h3 style="font-size:15px;margin-bottom:8px">확장 타이밍</h3>
-      <div class="chips">${c.expand.slice(0, 8).map(t => `<span class="chip hit">${t.y} ${t.m.label}(${t.m.gz})</span>`).join('') || '<span class="chip">이직·확장은 2027년 하반기로</span>'}</div>
+      <div class="chips">${c.expand.slice(0, 8).map(t => `<span class="chip hit">${t.y}년 ${t.m.label}</span>`).join('') || '<span class="chip">이직·확장은 2027년 하반기로</span>'}</div>
       <p class="note" style="margin:8px 0 0">관성·인성이 들어오고 흐름이 좋은 달입니다. 지원·계약·조직 개편·새 프로젝트 착수를 이 달에 걸으십시오.</p>
     </div>
     <div class="card">
@@ -3684,7 +3746,7 @@ function renderGuiin(a){
 function renderTojeong(a){
   const t = a.toj;
   const rows = t.monthly.map(m => `<div class="mrow ${m.chance ? 'is-a' : m.caution ? 'is-c' : ''}">
-    <div class="mtop"><b>${m.gz}</b><span>음력 ${m.lm}월</span><span>${m.range}</span>
+    <div class="mtop"><b>${m.lm}월</b><span class="chip mini">음력</span><span>${m.range}</span>
       ${m.chance ? '<span class="chip hit mini">기회</span>' : ''}${m.caution ? '<span class="chip warn mini">주의</span>' : ''}
       ${luckBadge(m.score)}</div>
     <div class="mtheme">${m.title}</div>
@@ -3764,11 +3826,11 @@ function renderTojeong(a){
     </div>
     <div class="card">
       <div class="h" style="display:flex;align-items:baseline;gap:8px;margin-bottom:2px">
-        <h3 style="font-size:15px">월별 운세 (음력)</h3>
+        <h3 style="font-size:15px">월별 운세 (음력 1월~12월)</h3>
         <span class="small dim" style="margin-left:auto">양력 날짜 함께 표기</span>
       </div>
       <div class="mlist">${rows}</div>
-      <p class="note" style="margin:8px 0 0">각 달의 월건이 내 일간과 맺는 십성, 일지와의 충·합으로 계산했습니다. 토정비결은 원래 음력 기준이므로 양력 날짜를 함께 적었습니다.</p>
+      <p class="note" style="margin:8px 0 0">각 달의 기운이 내 일간과 맺는 십성, 일지와의 충·합으로 계산했습니다. 토정비결은 원래 음력 기준이므로 양력 날짜를 함께 적었습니다.</p>
     </div>
     ${triadCard(t.triad, '토정비결이 말하는 대인 · 재물 · 건강')}
     <div class="card tight">
@@ -3907,6 +3969,7 @@ function renderResult(a){
 
   const previewOn = (typeof state !== 'undefined') && state.preview;
   const trialOn = (typeof state !== 'undefined') && state.trial;
+  const accessOn = (typeof state !== 'undefined') && state.access;
   const plan = (typeof state !== 'undefined') ? (state.plan || 'cart') : 'full';
   const full = plan === 'full';
   const sel = (typeof state !== 'undefined') ? (state.selected || []) : MENUS.map(m => m.id);
@@ -3927,7 +3990,7 @@ function renderResult(a){
     </div>
     <div class="card tight" style="margin-top:12px">
       <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:7px;flex-wrap:wrap">
-        <div class="small" style="font-weight:700;color:var(--green)">${previewOn ? (trialOn ? '시범 체험 중 · 9종 전체 열람' : '전체 미리보기 중') : (full ? '전체 9종 패키지 열람 중' : `개별 선택 ${sel.length}종 열람 중`)}</div>
+        <div class="small" style="font-weight:700;color:var(--green)">${previewOn ? (trialOn ? '시범 체험 중 · 9종 전체 열람' : '전체 미리보기 중') : (accessOn ? `${accessOn.name} · 열람 코드 확인` : (full ? '전체 9종 패키지 열람 중' : `개별 선택 ${sel.length}종 열람 중`))}</div>
         <span class="pay-links">
           <button class="tag plain" style="font-family:var(--sans)" onclick="go('pay')">결제 안내</button>
           <button class="tag gold" style="font-family:var(--sans)" onclick="go('step3')">선택 바꾸기</button>
@@ -3936,7 +3999,8 @@ function renderResult(a){
       <div class="chips" style="margin:0">${navChips}</div>
       <p class="note" style="margin:8px 0 0">${previewOn
         ? (trialOn ? '오늘 저녁 시범 사용 기간이라 9가지가 모두 열렸습니다. 사용해 보시고 불편한 점을 알려 주세요.' : '잠금이 모두 해제된 테스트 화면입니다. 실제 결제는 일어나지 않습니다.')
-        : (full ? `9가지 전부 열람 · ${won(sum)} (개별 ${won(FULL_SUM)} 대비 ${won(FULL_SAVE)} 절약)` : `담은 ${sel.length}종 ${won(sum)} · 열지 않은 결과는 잠금으로 남습니다.`)}</p>
+        : (accessOn ? `열람 코드 <b>${accessOn.code}</b> · ${won(accessOn.price)} 상품이 열렸습니다. 다른 메뉴는 결제 후 열립니다.`
+        : (full ? `9가지 전부 열람 · ${won(sum)} (개별 ${won(FULL_SUM)} 대비 ${won(FULL_SAVE)} 절약)` : `담은 ${sel.length}종 ${won(sum)} · 열지 않은 결과는 잠금으로 남습니다.`))}</p>
     </div>
     <div class="row" style="margin:10px 0 2px">
       <button class="btn ghost small" onclick="togglePrecise()">오행 정밀 기준 ${a.basis === 'precise' ? '끄기' : '켜기'}</button>
@@ -4012,6 +4076,7 @@ const state = {
   selected: ['ohaeng'],
   preview: false,
   trial: false,
+  access: null,
   analysis: null
 };
 const $ = id => document.getElementById(id);
@@ -4198,6 +4263,7 @@ function setPlan(p){
   state.plan = p;
   state.preview = false;          // 플랜을 바꾸면 미리보기(테스트용)는 끈다
   state.trial = false;
+  state.access = null;            // 담기를 바꾸면 열람 코드 열람도 해제
   if (p === 'cart' && state.selected.length === 0) state.selected = ['ohaeng'];
   renderPicker();
   if (p === 'full') toast(`전체 9종 패키지 · ${won(FULL_PRICE)}. 9가지가 모두 열립니다.`);
@@ -4228,6 +4294,11 @@ function toggleMenu(id){
 function addMenu(id){
   if (typeof state === 'undefined') return;
   if (state.plan === 'full'){ toast('이미 전체 패키지에 포함되어 있습니다.'); return; }
+  /* 열람 코드로 연 경우 — 잠긴 메뉴는 결제(추가 코드)로만 열린다 */
+  if (state.access){
+    toast(`추가 메뉴는 입금 후 문자로 받으신 열람 코드로 열립니다. 문의 ${typeof BANK !== 'undefined' ? BANK.tel : '010-7116-9888'}`);
+    return;
+  }
   if (state.selected.indexOf(id) < 0) state.selected.push(id);
   state.analysis = null;
   buildAndRender();
@@ -4264,6 +4335,7 @@ function togglePreview(){
   if (typeof TRIAL !== 'undefined' && !TRIAL.enabled) return;
   state.preview = !state.preview;
   state.trial = false;
+  state.access = null;
   buildAndRender();
   const sw = $('swPreview'); if (sw) sw.setAttribute('aria-pressed', String(state.preview));
   toast(state.preview ? '전체 미리보기 — 9가지 결과를 모두 열었습니다.' : '미리보기를 껐습니다. 담은 메뉴만 열립니다.');
@@ -4301,6 +4373,7 @@ function restart(){
   state.selected = ['ohaeng'];
   state.preview = false;
   state.trial = false;
+  state.access = null;
   document.querySelectorAll('.q .opt').forEach(o => o.setAttribute('aria-pressed', 'false'));
   $('resultBody').innerHTML = '';
   const sw = $('swPreview3'); if (sw) sw.setAttribute('aria-pressed', 'false');
@@ -4470,15 +4543,29 @@ function renderPay(){
         <div class="acct-row"><span class="k">예금주</span><b>${BANK.holder}</b></div>
         <div class="acct-row"><span class="k">입금 금액</span><b class="num gold">${won(it.total)}</b></div>
       </div>
-      <p class="note">입금자명은 신청하실 때 적으신 이름으로 넣어 주세요. 입금이 확인되면 결과 열람 링크를 문자로 보내 드립니다.</p>
+      <p class="note">입금자명은 신청하실 때 적으신 이름으로 넣어 주세요. 입금 확인 후 아래 <b>열람 코드</b>를 문자로 보내 드립니다.</p>
       <div class="pay-cta">
-        <button class="btn" type="button" onclick="openPaidResult()">입금했어요 · 결과 열기</button>
+        ${TRIAL.enabled
+          ? `<button class="btn" type="button" onclick="openPaidResult()">입금했어요 · 결과 열기</button>`
+          : `<button class="btn" type="button" onclick="focusAccessCode()">문자로 받은 열람 코드 넣기 ↓</button>`}
         <div class="pay-sub">
           <a class="btn ghost small" href="${shop.url}" target="_blank" rel="noopener">카페24 카드 주문</a>
           <a class="btn ghost small" href="${BANK.telHref}">문의 ${BANK.tel}</a>
         </div>
       </div>
       <p class="note center" style="margin:8px 0 0">카드 주문은 카페24 <b>${shop.name}</b>(${won(shop.price)})으로 이어집니다.${!shop.onlyBasic && !full ? ' 개별 메뉴는 무통장 입금으로 신청해 주세요.' : ''}<br>문의 ${BANK.tel} · ${BANK.hours}</p>
+    </div>
+
+    <div class="card pay-code" id="accessBox">
+      <div class="pb-cap"><span class="badge">입금 확인 후 열람 코드 입력</span><span class="small dim">문자로 보내 드립니다</span></div>
+      <p class="note" style="margin-top:0">${BANK.bank} 입금 후 <b>${BANK.tel}</b>로 <b>입금자명·생년월일</b>을 보내주시면 열람 코드를 문자로 보내드려요.</p>
+      <div class="code-in">
+        <input id="accessCode" type="text" inputmode="latin" autocomplete="off" autocapitalize="characters"
+               placeholder="열람 코드" aria-label="열람 코드"
+               onkeydown="if(event.key==='Enter'){event.preventDefault();submitAccessCode();}">
+        <button class="btn small gold" type="button" onclick="submitAccessCode()">열람하기</button>
+      </div>
+      <p class="t-hint">받으신 코드를 넣으시면 결제하신 메뉴가 바로 열립니다. 대소문자·띄어쓰기는 구분하지 않습니다.</p>
     </div>
 
     ${trialHTML}
@@ -4533,13 +4620,53 @@ function submitTrialCode(){
   }
 }
 
-/* 무통장 입금 후 결과 열기 (시범 운영 중에는 입금 확인 전에도 바로 열림) */
+/* 무통장 입금 후 결과 열기 (시범 운영 중에만 — 정식 모드에서는 열람 코드로만 열린다) */
 function openPaidResult(){
+  if (!TRIAL.enabled){ focusAccessCode(); return; }
   state.trial = false;
   state.preview = false;
+  state.access = null;
   buildAndRender(true);
   go('result');
-  toast('입금 확인 후 열람 권한이 부여됩니다. 시범 운영 중에는 지금 바로 열람됩니다.');
+  toast('시범 운영 중이라 지금 바로 열람됩니다. 정식 오픈 후에는 입금 확인 뒤 문자로 보내 드리는 열람 코드로 열립니다.');
+}
+
+/* 열람 코드 입력창으로 이동 */
+function focusAccessCode(){
+  const box = $('accessBox');
+  if (box) box.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  const inp = $('accessCode');
+  if (inp) setTimeout(() => inp.focus(), 350);
+  toast('입금 확인 후 문자로 받으신 열람 코드를 넣어 주세요.');
+}
+
+/* 열람 코드 확인 → 코드에 해당하는 메뉴만 연다 */
+function submitAccessCode(){
+  const el = $('accessCode');
+  const raw = el ? el.value : '';
+  if (!normalizeCode(raw)){ toast('열람 코드를 입력해 주세요.'); if (el) el.focus(); return; }
+  const c = findAccessCode(raw);
+  if (!c){
+    toast('열람 코드가 맞지 않습니다. 문자로 받으신 코드를 다시 확인해 주세요.');
+    if (el){ el.focus(); el.select(); }
+    return;
+  }
+  if (typeof state === 'undefined' || !state.input){
+    toast('먼저 생년월일을 입력해 주세요.');
+    return;
+  }
+  state.trial = false;
+  state.preview = false;
+  if (c.plan === 'full'){
+    state.plan = 'full';
+  } else {
+    state.plan = 'cart';
+    state.selected = c.menus.slice();
+  }
+  state.access = { code: c.code, name: c.name, price: c.price };
+  buildAndRender(true);
+  go('result');
+  toast(`열람 코드 확인 — ${c.name}이(가) 열렸습니다.`);
 }
 
 </script>
