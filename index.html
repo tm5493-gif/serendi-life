@@ -1265,8 +1265,8 @@ function jdn(y, m, d){
   return d + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4)
        - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045;
 }
-const JDN_1970_09_03 = jdn(1970, 9, 3);   // 병술(丙戌) = 22번째
-function dayGanzi(y, m, d){ return (((jdn(y, m, d) - JDN_1970_09_03 + 22) % 60) + 60) % 60; }
+const JDN_EPOCH_2000_01_01 = jdn(2000, 1, 1);   // 무오(戊午) = 54번째
+function dayGanzi(y, m, d){ return (((jdn(y, m, d) - JDN_EPOCH_2000_01_01 + 54) % 60) + 60) % 60; }
 
 /* --- 음양력 (KASI 음양력 데이터) --- */
 function lunarRec(y){ const i = y - LUNAR_DATA_BASE; return (i >= 0 && i < LUNAR_DATA.length) ? LUNAR_DATA[i] : null; }
@@ -1287,7 +1287,7 @@ function solarAbs(y, m, d){
   let v = 0;
   for (let yy = LUNAR_DATA_BASE; yy < y; yy++) v += isSolarLeap(yy) ? 366 : 365;
   for (let mm = 1; mm < m; mm++) v += solarDaysInMonth(y, mm);
-  // 기준 여년(1930)에서의 음·양력 누적일 차이를 보정한 상수 (KASI 음양력 데이터, 1970-09-03=음 8/3로 검증)
+  // 기준 연(1930)에서의 음·양력 누적일 차이를 보정한 상수 (KASI 음양력 데이터와 대조 검증)
   return v + d - 29;
 }
 function lunarAbs(y, m, d, leap){
@@ -4317,9 +4317,10 @@ function initUI(){
     if (uc) uc.style.display = 'none';
   }
 
-  fillSelect($('selYear'), 1940, 2026, v => v + '년', 1970);
-  fillSelect($('selMonth'), 1, 12, v => v + '월', 9);
-  fillSelect($('selDay'), 1, 31, v => v + '일', 3);
+  /* 기본값은 개인 사주가 드러나지 않도록 양력 2000년 1월 1일 12:00 */
+  fillSelect($('selYear'), 1940, 2026, v => v + '년', 2000);
+  fillSelect($('selMonth'), 1, 12, v => v + '월', 1);
+  fillSelect($('selDay'), 1, 31, v => v + '일', 1);
   fillSelect($('selHour'), 0, 23, v => pad2(v) + '시', 12);
   fillSelect($('selMin'), 0, 59, v => pad2(v) + '분', 0);
   state.calendar = 'solar';
