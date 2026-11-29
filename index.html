@@ -2884,7 +2884,7 @@ function guiinOf(a){
     actions.push('원국에 천을귀인이 없습니다. 귀인은 세운·월운에서 들어오니, 새로운 사람을 만나는 자리(모임·교육·거래)를 일부러 만들어야 합니다.');
   }
   if (yearHits.length) actions.push(`${yearHits.map(h => h.y + '년(' + GJ[h.branch] + ')').join(', ')}에 천을귀인이 들어옵니다. 이 해에 만난 사람은 오래 갑니다.`);
-  actions.push(`${EL_PERSON[a.yong.el].who}과 정기적으로 만나는 약속을 잡으십시오. 그 사람이 내 용신 ${EL[a.yong.el]}(${ELH[a.yong.el]})${josa(')', ['을','를'])} 가진 귀인입니다.`);
+  actions.push(`${EL_PERSON[a.yong.el].who}과 정기적으로 만나는 약속을 잡으십시오. 그 사람이 내 용신 ${EL[a.yong.el]}(${ELH[a.yong.el]}) 기운을 가진 귀인입니다.`);
   actions.push('귀인은 내가 먼저 도움을 준 사람에게서 돌아옵니다. 이번 달에 한 사람에게 이유 없이 먼저 베푸십시오.');
 
   const months = domainMonths(a, 'guiin');
