@@ -1794,7 +1794,7 @@ function analyzeAll(input, answers, basis){
    결제 화면의 '시범 체험' 안내·체험 코드 입력이 모두 사라지고,
    체험 코드로도 결과가 열리지 않습니다. (그 밖의 화면은 그대로) */
 const TRIAL = {
-  enabled: true,
+  enabled: false,          // 2026-12-04 정식 유료 모드 전환 (무료 체험·'입금했어요' 열람 종료)
   code: 'SERENDI',                       // 체험 코드 (대소문자 구분 없음)
   title: '오늘 저녁 시범 사용 중',
   note: '써 보시고 불편한 점을 알려 주세요. 시범 기간 동안 열어 둡니다.',
