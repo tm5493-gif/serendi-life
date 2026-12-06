@@ -3679,7 +3679,7 @@ function extraCard(id, a){
     const inc = m.driver === 'jae' ? '정산·수금이 들어오는 달입니다. 미수금부터 챙기십시오.' : (m.driver === 'sik' ? '만든 것이 팔려 들어오는 달입니다. 견적을 미리 보내 두십시오.' : '큰 수입보다 구조를 다지는 달입니다. 고정비를 먼저 줄이십시오.');
     const out = m.grade === '숨 고르는 달' ? '카드값·보험료처럼 정해진 돈이 먼저 나갑니다. 새 지출은 만들지 마십시오.' : '학원비·보험·카드값 같은 고정지출을 먼저 확인하십시오.';
     return `<div class="card">
-      <h3 style="font-size:15px;margin-bottom:6px">${mText(m)} · 이번 달 돈 세 줄</h3>
+      <h3 style="font-size:15px;margin-bottom:6px">${mText(m)} · 이 달의 돈 세 줄</h3>
       <div class="point"><span class="dot" style="background:var(--green-3)"></span><span><b>들어오는 돈</b> — ${inc}</span></div>
       <div class="point"><span class="dot" style="background:#c8433c"></span><span><b>나가는 돈</b> — ${out}</span></div>
       <div class="point"><span class="dot" style="background:var(--gold)"></span><span><b>남기는 돈</b> — 들어온 돈의 20%를 남기는 통장으로 옮기십시오. 금액보다 칸이 먼저입니다.</span></div>
@@ -3688,7 +3688,7 @@ function extraCard(id, a){
   if (id === 'work'){
     const c = a.career, m = liveMonth(c.months);
     return `<div class="card">
-      <h3 style="font-size:15px;margin-bottom:6px">${mText(m)} · 상사·거래처와 하는 말 세 문장</h3>
+      <h3 style="font-size:15px;margin-bottom:6px">${mText(m)} · 이 달에 하는 말 세 문장</h3>
       <div class="point"><span class="dot"></span><span>“말씀 주신 일, <b>기한과 범위를 이렇게 이해했습니다</b>. 이 두 줄로 확인 부탁드립니다.”</span></div>
       <div class="point"><span class="dot"></span><span>“지금 맡은 일이 셋입니다. <b>우선순위를 하나 정해 주시면</b> 나머지는 일정을 다시 잡겠습니다.”</span></div>
       <div class="point"><span class="dot"></span><span>“이번 건은 <b>제가 결정할 수 있는 범위가 아닙니다</b>. 담당자와 함께 확인하고 답드리겠습니다.”</span></div>
@@ -3697,7 +3697,7 @@ function extraCard(id, a){
   if (id === 'love'){
     const l = a.love, m = liveMonth(l.months);
     return `<div class="card">
-      <h3 style="font-size:15px;margin-bottom:6px">${mText(m)} · 대화 예시 세 문장</h3>
+      <h3 style="font-size:15px;margin-bottom:6px">${mText(m)} · 이 달의 대화 예시 세 문장</h3>
       <div class="point"><span class="dot"></span><span>“어제 그 말을 듣고 <b>나는 서운했어</b>. 네가 나를 무시해서가 아니라, 그 순간 혼자라고 느꼈어.”</span></div>
       <div class="point"><span class="dot"></span><span>“내가 원하는 건 결론이 아니라 <b>같이 정하는 것</b>이야. 오늘은 얘기만 해도 좋아.”</span></div>
       <div class="point"><span class="dot"></span><span>“고마웠던 건 <b>지난주에 밥 챙겨 준 것</b>이야. 그런 게 기억에 남아.”</span></div>
