@@ -5738,14 +5738,11 @@ function submitAccessCode(){
     if (el){ el.focus(); el.select(); }
     return;
   }
-  if (typeof state === 'undefined' || !state.input){
-    toast('먼저 생년월일을 입력해 주세요.');
-    return;
-  }
   state.trial = false;
   state.preview = false;
   if (c.quick && !c.menus && !c.plan){
-    /* 1,000원 오행 체크·5,900원 세트 — 9가지 메뉴가 아닌 초간단 모드 코드 */
+    /* 1,000원 오행 체크·5,900원 세트 — 9가지 메뉴가 아닌 초간단 모드 코드.
+       9가지 결제 화면에서 넣어도 이 코드는 1분 체크 화면으로 안내한다. */
     state.quickAccess = { code: c.code, name: c.name, price: c.price };
     if (!state.quickInput){
       toast(`코드 확인 — ${c.name}. 생년월일을 넣으면 결과가 열립니다.`);
@@ -5755,6 +5752,10 @@ function submitAccessCode(){
     renderQuickResult();
     go('quick-result');
     toast(`열람 코드 확인 — ${c.name} 결과가 열렸습니다.`);
+    return;
+  }
+  if (typeof state === 'undefined' || !state.input){
+    toast('먼저 생년월일을 입력해 주세요.');
     return;
   }
   if (c.plan === 'full'){
