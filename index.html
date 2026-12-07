@@ -747,6 +747,18 @@ body.legal-open{overflow:hidden}
 .why .v b{color:var(--green)}
 .grade .gname.g0{color:#5d5546}.grade .gname.g1{color:#8a6a24}.grade .gname.g2{color:var(--gold)}.grade .gname.g3{color:var(--green-3)}.grade .gname.g4{color:var(--green)}
 
+/* 짧은 폰(667·640px 높이)에서도 표지 시작 버튼이 첫 화면에 보이게 */
+@media (max-height:700px){
+  .cover{padding:10px 0 2px}
+  .cover .logo-wrap{width:212px;margin-bottom:8px}
+  .cover .name{font-size:26px}
+  .cover .name small{margin-top:4px}
+  .cover .tagline{font-size:13px;margin-top:8px;line-height:1.6}
+  .ornament{margin:10px 0 2px}
+  .cover .lead{font-size:13px;margin-top:12px}
+  .cover .price-line{margin-top:10px}
+}
+
 </style>
 </head>
 <body>
