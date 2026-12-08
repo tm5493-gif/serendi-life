@@ -760,55 +760,120 @@ body.legal-open{overflow:hidden}
 }
 
 /* ============================================================
-   2026-12-08 · 내 부족한 오행 체크 (1,000원 초간단 모드)
+   2026-12-08 · 커피 한 잔 프로젝트 — 《행운 설계도》 + 내 부족한 오행 체크
    ============================================================ */
-.quick-card{border-color:var(--line-gold);background:linear-gradient(180deg,#fffdf6 0%,#fbf3e2 100%)}
-.quick-card .qc-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.quick-card .qc-els{margin-left:auto;display:flex;gap:4px}
-.quick-card .qc-els i{width:11px;height:11px;border-radius:50%;display:block;border:1px solid rgba(21,59,50,.12)}
-.quick-card .qc-els i.mok{background:#5f9a45}
-.quick-card .qc-els i.hwa{background:#c8433c}
-.quick-card .qc-els i.to{background:#c9922c}
-.quick-card .qc-els i.geum{background:#a2977f}
-.quick-card .qc-els i.su{background:#2f6bb0}
-.quick-card .qc-tt{font-size:19px;margin:0 0 6px}
-.quick-card .qc-ds{font-size:12.8px;line-height:1.72;color:var(--ink-2);margin:0 0 12px}
-.quick-card .qc-ds b{color:var(--green)}
-.quick-card .qc-note{font-size:11px;color:var(--ink-3);text-align:center;margin:8px 0 0;line-height:1.5}
+.pj-kicker{font-size:9.5px;letter-spacing:.24em;color:var(--gold);font-weight:700;text-transform:uppercase}
+/* 표지 첫 카드 */
+.proj-card{padding:0;overflow:hidden;border-color:var(--line-gold);
+  background:linear-gradient(180deg,#fffdf6 0%,#fbf4e4 58%,#f8efdc 100%)}
+.proj-card .pj-inner{position:relative;padding:20px 18px 16px;text-align:center}
+.proj-card .pj-inner:before{content:'';position:absolute;inset:9px;border:1px solid rgba(165,131,60,.26);border-radius:12px;pointer-events:none}
+.proj-card .pj-tt{font-family:var(--serif);font-size:23px;color:var(--green);margin:8px 0 7px;letter-spacing:-.02em}
+.proj-card .pj-ds{font-size:12.4px;line-height:1.75;color:var(--ink-2);margin:0 0 12px}
+.proj-card .pj-ds b{color:var(--green)}
+.pj-list{list-style:none;margin:0 0 13px;padding:0;display:grid;gap:0;text-align:left}
+.pj-list li{display:flex;gap:9px;align-items:baseline;font-size:12.2px;color:var(--ink-2);
+  padding:7px 2px;border-top:1px solid rgba(165,131,60,.22)}
+.pj-list li:first-child{border-top:0}
+.pj-list li span{flex:none;width:74px;font-size:10.5px;letter-spacing:.04em;color:var(--gold);font-weight:700}
+.pj-price{display:flex;gap:8px;justify-content:center;margin:2px 0 12px}
+.pj-price .pj-p{flex:1;background:rgba(255,253,247,.9);border:1px solid var(--line);border-radius:12px;padding:8px 6px;
+  display:flex;flex-direction:column;gap:2px}
+.pj-price .pj-p i{font-style:normal;font-size:10px;color:var(--ink-3);letter-spacing:.02em}
+.pj-price .pj-p b{font-family:var(--serif);font-size:16px;color:var(--green)}
+.pj-price .pj-p.gold{background:rgba(165,131,60,.09);border-color:var(--line-gold)}
+.pj-price .pj-p.gold b{color:var(--gold)}
+.proj-card .pj-btn{width:100%}
+.proj-card .pj-book{display:inline-block;margin-top:10px;font-size:11.5px;color:var(--green-2);font-weight:600;
+  text-decoration:none;border-bottom:1px solid var(--line-gold);padding-bottom:1px}
+/* 1분 체크 화면 리본 */
+.qk-ribbon{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 2px;
+  padding:7px 11px;border:1px solid var(--line-gold);border-radius:999px;background:rgba(255,253,246,.75)}
+.qk-ribbon span{font-size:9px;letter-spacing:.2em;color:var(--gold);font-weight:700}
+.qk-ribbon b{font-size:11px;color:var(--green-2);font-weight:600}
+.book-line{display:flex;align-items:center;gap:12px;padding:13px 14px;border-color:var(--line-gold);
+  background:linear-gradient(180deg,#fffdf6,#fbf4e4)}
+.book-line .bl-tx{flex:1;display:flex;flex-direction:column;gap:2px}
+.book-line .bl-tx b{font-size:12.5px;color:var(--green)}
+.book-line .bl-tx span{font-size:11px;color:var(--ink-3);line-height:1.5}
+.book-line a{flex:none;font-size:11px;font-weight:700;color:var(--gold);text-decoration:none;
+  border:1px solid var(--line-gold);border-radius:999px;padding:6px 11px;white-space:nowrap}
+/* 결과 헤더 */
+.qk-head h1 em{font-style:normal;color:var(--green)}
+/* 열람 확인 배너 */
+.qk-status{display:flex;flex-wrap:wrap;align-items:baseline;gap:7px;margin:12px 0 0;padding:11px 14px;
+  border:1px solid var(--line-gold);border-radius:14px;background:rgba(165,131,60,.07)}
+.qk-status .qk-chip{font-size:9.5px;letter-spacing:.12em;color:#fffdf7;background:var(--green);
+  border-radius:999px;padding:3px 9px;font-weight:700}
+.qk-status b{font-size:12.5px;color:var(--green)}
+.qk-status .qk-sub{font-size:11.5px;color:var(--ink-3);flex-basis:100%}
+/* 가장 부족한 오행 */
+.qk-hero{border-color:var(--line-gold);background:linear-gradient(180deg,#fffdf7,#fbf5e7)}
+.qk-hero-row{display:flex;align-items:center;gap:14px;margin:4px 0 4px}
+.qk-orb{flex:none;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--serif);font-size:31px;line-height:1;border:1px solid rgba(21,59,50,.10)}
+.qk-hero-tx b{display:block;font-family:var(--serif);font-size:19px;color:var(--green);letter-spacing:-.01em}
+.qk-hero-tx b em{font-style:normal;font-family:var(--sans);font-size:15px;color:var(--gold);font-weight:700;margin-left:4px}
+.qk-hero-tx span{display:block;font-size:12px;color:var(--ink-3);line-height:1.55;margin-top:3px}
+.qk-second{margin-top:8px;font-size:11.5px;color:var(--ink-2);background:rgba(21,59,50,.035);
+  border:1px solid var(--line-2);border-radius:10px;padding:7px 10px}
+.qk-second b{color:var(--green)}
+/* 채우는 기운 */
+.qk-filltt{font-family:var(--serif);font-size:17px;color:var(--green);margin:2px 0 10px;letter-spacing:-.01em}
+.q-fill{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.q-fill .qf.color{grid-column:1 / -1;min-height:0}
+.q-fill .qf{background:rgba(255,253,247,.9);border:1px solid var(--line);border-radius:12px;padding:9px 9px;
+  display:flex;flex-direction:column;gap:3px;min-height:74px}
+.q-fill .k{font-size:9.5px;letter-spacing:.05em;color:var(--ink-3)}
+.q-fill b{font-size:12px;color:var(--green);line-height:1.4}
+.q-fill .d{font-size:10px;color:var(--ink-3);line-height:1.4}
+.q-todo{margin-top:8px;border:1px solid var(--line-gold);border-radius:12px;padding:10px 12px;
+  background:linear-gradient(180deg,rgba(165,131,60,.10),rgba(165,131,60,.04));display:flex;flex-direction:column;gap:2px}
+.q-todo .k{font-size:9.5px;letter-spacing:.06em;color:var(--gold);font-weight:700}
+.q-todo b{font-size:13.5px;color:var(--green);line-height:1.45}
+.q-todo .d{font-size:10.5px;color:var(--ink-3)}
+/* 오행 비율 카드 */
+.qk-legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin:2px 0 2px}
+.qk-legend .ql-i{font-size:11px;color:var(--ink-2);display:inline-flex;align-items:center}
+.qk-legend .ql-i b{color:var(--green);font-weight:700;margin-left:2px}
+.qk-legend .ql-i.weak b{color:var(--gold)}
+.qk-ratio svg.radar{margin-top:0;height:200px}
+/* 잠금 화면 */
+.qk-includes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 2px}
+.qk-includes span{font-size:11px;color:var(--green-2);background:rgba(21,59,50,.05);
+  border:1px solid var(--line-2);border-radius:9px;padding:6px 8px}
+.qk-paytt{font-family:var(--serif);font-size:17px;color:var(--green);margin:2px 0 6px}
+/* 책 안내 */
+.book-cta{border-color:var(--line-gold);background:linear-gradient(180deg,#fffdf6 0%,#f8f0dd 100%)}
+.book-cta .bk-cap{font-size:10px;letter-spacing:.14em;color:var(--gold);font-weight:600;margin-bottom:5px}
+.book-cta .bk-tt{font-size:15.5px;margin:0 0 8px}
+.book-cta .bk-list{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:5px}
+.book-cta .bk-list li{font-size:11.8px;color:var(--ink-2);line-height:1.55;padding-left:12px;position:relative}
+.book-cta .bk-list li:before{content:'·';position:absolute;left:2px;color:var(--gold-2);font-weight:700}
+.book-cta .bk-list b{color:var(--green)}
+.book-cta .bk-acts{display:flex;gap:8px;flex-wrap:wrap}
+.book-cta .bk-acts .btn{flex:1;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center}
+.book-cta .bk-note{font-size:10.5px;color:var(--ink-3);margin:9px 0 0;line-height:1.5}
+.qk-more{font-size:11.5px;color:var(--ink-3);text-align:center;margin:14px 0 0}
+@media (max-width:360px){
+  .q-fill{grid-template-columns:1fr 1fr}
+  .proj-card .pj-tt{font-size:21px}
+}
+/* 1분 체크 — 남은 조각 (안내 목록·결제 단계·예시) */
 .q-list{list-style:none;margin:0;padding:0}
 .q-list li{position:relative;padding:6px 0 6px 18px;font-size:12.8px;line-height:1.6;border-top:1px solid var(--line-2)}
 .q-list li:first-child{border-top:0}
 .q-list li:before{content:'';position:absolute;left:2px;top:13px;width:6px;height:6px;border-radius:50%;background:var(--gold-2)}
 .q-list b{color:var(--green)}
-/* 결과 — 잠금(결제 안내) */
 .qpay .kicker{margin-bottom:4px}
-.qpay .q-steps{margin:10px 0 12px;padding-left:20px;font-size:12.4px;line-height:1.7;color:var(--ink-2)}
+.qpay .q-steps{margin:10px 0 12px;padding-left:20px;font-size:12.2px;line-height:1.7;color:var(--ink-2)}
 .qpay .q-steps b{color:var(--green)}
 .qpay .acct{margin:6px 0 12px}
-.q-sample .qs-tag{font-size:10px;font-weight:600;color:var(--ink-3);border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:1px}
-.q-sample .qs-line{display:flex;gap:10px;justify-content:space-between;align-items:baseline;font-size:12.2px;padding:6px 0;border-top:1px solid var(--line-2)}
+.q-sample .qs-tag{font-size:9.5px;font-weight:600;color:var(--ink-3);border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:1px}
+.q-sample .qs-line{display:flex;gap:10px;justify-content:space-between;align-items:baseline;font-size:12px;padding:6px 0;border-top:1px solid var(--line-2)}
 .q-sample .qs-line:first-of-type{border-top:0}
-.q-sample .qs-line span{color:var(--ink-3);font-size:11.5px;flex:none}
+.q-sample .qs-line span{color:var(--ink-3);font-size:11px;flex:none}
 .q-sample .qs-line b{color:var(--green);text-align:right;font-weight:600}
-/* 결과 — 열린 상태 */
-.q-weak{display:grid;gap:8px;margin:6px 0 4px}
-.qw-row{display:flex;gap:11px;align-items:center;background:rgba(21,59,50,.03);border:1px solid var(--line-2);border-radius:14px;padding:11px 12px}
-.qw-el{font-family:var(--serif);font-size:30px;line-height:1;flex:none;width:42px;text-align:center}
-.qw-tx b{display:block;font-size:13.5px;color:var(--green)}
-.qw-tx span{display:block;font-size:11.8px;color:var(--ink-3);line-height:1.55;margin-top:2px}
-.q-fill{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.q-fill .qf{background:rgba(255,253,247,.85);border:1px solid var(--line);border-radius:13px;padding:10px 11px;display:flex;flex-direction:column;gap:3px}
-.q-fill .qf.wide{grid-column:1 / -1}
-.q-fill .k{font-size:10.5px;letter-spacing:.06em;color:var(--ink-3)}
-.q-fill b{font-size:13.2px;color:var(--green);line-height:1.45}
-.q-fill .d{font-size:11px;color:var(--ink-3);line-height:1.45}
-/* 《행운 설계도》 안내 */
-.book-cta{border-color:var(--line-gold);background:linear-gradient(180deg,#fffdf6 0%,#f8f0dd 100%)}
-.book-cta .bk-cap{font-size:10.5px;letter-spacing:.14em;color:var(--gold);font-weight:600;margin-bottom:5px}
-.book-cta .bk-tt{font-size:16px;margin:0 0 6px}
-.book-cta .bk-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
-.book-cta .bk-note{font-size:11px;color:var(--ink-3);margin:9px 0 0;line-height:1.55}
-.book-cta .bk-acts .btn{flex:1;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center}
 
 </style>
 </head>
@@ -833,16 +898,24 @@ body.legal-open{overflow:hidden}
     <button class="btn" onclick="go('step1')">1분 진단 시작하기</button>
     <p class="note center" style="margin-top:9px">생년월일과 지금의 상태 세 가지만 고르면 됩니다 · 무료로 진단한 뒤 필요한 메뉴만 결제합니다</p>
 
-    <!-- 첫 번째 카드: 초간단 '내 부족한 오행 체크' 1,000원 -->
-    <div class="card quick-card" id="quickEntry">
-      <div class="qc-top">
-        <span class="badge gold">1분 · 1,000원</span>
-        <span class="qc-els"><i class="mok"></i><i class="hwa"></i><i class="to"></i><i class="geum"></i><i class="su"></i></span>
+    <!-- 첫 번째 카드: 커피 한 잔 프로젝트 — 《행운 설계도》 + 내 부족한 오행 체크 -->
+    <div class="card proj-card" id="quickEntry">
+      <div class="pj-inner">
+        <div class="pj-kicker">COFFEE BREAK PROJECT</div>
+        <h3 class="pj-tt">내 부족한 오행 체크</h3>
+        <p class="pj-ds">커피 한 잔 값으로, 《행운 설계도》의 오행 원리로<br>내 사주를 읽고 <b>오늘 하나를 채우는</b> 프로젝트.</p>
+        <ul class="pj-list">
+          <li><span>오행 비율</span>목·화·토·금·수 몇 %</li>
+          <li><span>부족한 오행</span>가장 비어 있는 1~2가지</li>
+          <li><span>채우는 법</span>색 · 숫자 · 방향 + 오늘 할 일 1줄</li>
+        </ul>
+        <div class="pj-price">
+          <span class="pj-p"><i>체크만</i><b>1,000원</b></span>
+          <span class="pj-p gold"><i>책 + 체크 세트</i><b>5,900원</b></span>
+        </div>
+        <button class="btn gold small pj-btn" onclick="startQuick()">내 부족한 오행 체크하기</button>
+        <a class="pj-book" href="https://serendilife.kr/surl/O/44" target="_blank" rel="noopener">《행운 설계도》 전자책과 함께 시작하기 →</a>
       </div>
-      <h3 class="qc-tt">내 부족한 오행 체크</h3>
-      <p class="qc-ds">사주 전체 풀이 말고 <b>오행 하나만</b> 딱. 생년월일만 넣으면 <b>오행 비율</b>과 <b>부족한 오행 1~2가지</b>, <b>채우는 색·숫자·방향·실천 1가지</b>를 한 화면에 보여 드립니다.</p>
-      <button class="btn gold small" onclick="startQuick()">내 부족한 오행 체크하기 · 1,000원</button>
-      <p class="qc-note">질문 없이 생년월일만 · 《행운 설계도》와 이어지는 초간단 진단</p>
     </div>
 
     <div class="card">
@@ -881,7 +954,8 @@ body.legal-open{overflow:hidden}
       <div class="step">1분 체크</div>
     </div>
 
-    <h2>내 부족한 오행 체크</h2>
+    <div class="qk-ribbon"><span>COFFEE BREAK PROJECT</span><b>《행운 설계도》 × 오행 체크</b></div>
+    <h2 style="margin-top:8px">내 부족한 오행 체크</h2>
     <p class="small dim" style="margin-bottom:16px">생년월일만 넣으면 됩니다. 고르실 질문은 없습니다.</p>
 
     <div class="card tight">
@@ -928,7 +1002,15 @@ body.legal-open{overflow:hidden}
         <li>지금 채울 기운의 <b>행운 색 · 숫자 · 방향</b></li>
         <li>오늘 바로 하는 <b>실천 1가지</b></li>
       </ul>
-      <p class="note" style="margin-top:10px">9가지 전체 풀이(1,500원~)와 달리 <b>오행만 보는 초간단 진단</b>입니다.<br><button class="link" type="button" onclick="go('step1')">9가지 전체 사주 진단 보러 가기</button></p>
+      <p class="note" style="margin-top:10px">9가지 전체 풀이(1,500원~)와는 다른 화면입니다.<br><button class="link" type="button" onclick="go('step1')">9가지 전체 사주 진단 보러 가기</button></p>
+    </div>
+
+    <div class="card book-line">
+      <div class="bl-tx">
+        <b>《행운 설계도》와 함께 쓰면 더 좋아요</b>
+        <span>부족한 오행을 알았다면 채우는 법 — 184쪽 전자책 + 체크 코드 세트 5,900원</span>
+      </div>
+      <a href="https://serendilife.kr/surl/O/44" target="_blank" rel="noopener">세트 보기</a>
     </div>
 
     <div class="row" style="margin-top:6px"><button class="btn ghost small" onclick="go('intro')">← 처음으로</button></div>
@@ -4808,10 +4890,14 @@ function quickPillarTable(q){
 function quickBookCard(){
   return `<div class="card book-cta">
     <div class="bk-cap">《행운 설계도》 · 이채영 지음 · 184쪽 PDF</div>
-    <h3 class="bk-tt">부족한 오행을 알았다면, 이제 채우는 법</h3>
-    <p class="small muted">공간·색·행동·마음·음식·타이밍 — 여섯 가지 도구로 오늘부터 채우는 184쪽 전자책입니다. 내 사주를 읽고 직접 설계하는 법을 담았습니다.</p>
+    <h3 class="bk-tt">오늘 한 가지로 부족하다면, 책에서 더 깊이</h3>
+    <ul class="bk-list">
+      <li><b>6가지 도구</b> — 공간·색·행동·마음·음식·타이밍으로 채우는 법</li>
+      <li><b>8 · 30 · 100일</b> — 한 번에 하나씩, 체질이 되는 리듬</li>
+      <li><b>200가지 질문</b> — 내 결핍 에너지를 찾는 셀프 진단</li>
+    </ul>
     <div class="bk-acts">
-      <a class="btn small gold" href="${shopURL(SHOP.book.no)}" target="_blank" rel="noopener">전자책 4,900원 보기</a>
+      <a class="btn small gold" href="${shopURL(SHOP.book.no)}" target="_blank" rel="noopener">전자책 4,900원</a>
       <a class="btn small ghost" href="${shopURL(SHOP.set.no)}" target="_blank" rel="noopener">책+체크 세트 5,900원</a>
     </div>
     <p class="bk-note">커피 한 잔 값(5,900원)으로 책과 오행 체크를 함께 — 세트에는 열람 코드가 포함되어 있습니다.</p>
@@ -4825,38 +4911,51 @@ function renderQuick(q){
     ? `음력 ${q.input.y}.${q.input.m}.${q.input.d}`
     : `양력 ${c.rawSolar.y}.${c.rawSolar.m}.${c.rawSolar.d}`;
   const weak = quickWeakList(sc);
+  const heroEl = weak.indexOf(y) >= 0 ? y : w0;          // 부족 목록에 처방 기운이 있으면 그것을 주인공으로
+  const others = weak.filter(i => i !== heroEl);
   const weakNames = weak.map(i => `${EL[i]}(${ELH[i]}) ${Math.round(sc.pct[i])}%`).join(' · ');
+  const legend = [0, 1, 2, 3, 4].map(i =>
+    `<span class="ql-i${i === w0 ? ' weak' : ''}">${elDot(i, 7)}${EL[i]} <b>${Math.round(sc.pct[i])}%</b></span>`).join('');
 
   const head = `
-    <div class="res-head">
-      <div class="eyebrow">Serendi Life · 1분 오행 체크</div>
-      <h1>${name ? name + ' 님의' : '내'}<br>부족한 오행</h1>
+    <div class="res-head qk-head">
+      <div class="pj-kicker">COFFEE BREAK PROJECT · 1분 오행 체크</div>
+      <h1>${name ? name + ' 님의' : '내'}<br><em>부족한 오행</em></h1>
       <div class="who">${inDate} · ${c.known ? pad2(q.input.hour) + ':' + pad2(q.input.minute) : '시간 모름'} · ${c.season}</div>
     </div>`;
 
-  const weakCard = `<div class="card">
-      <div class="kicker">가장 비어 있는 자리</div>
-      <div class="q-weak">
-        ${weak.map(i => `<div class="qw-row">
-          <span class="qw-el" style="color:${SER_COLOR[i]}">${ELH[i]}</span>
-          <div class="qw-tx"><b>${EL[i]}(${ELH[i]}) ${Math.round(sc.pct[i])}%</b><span>${QUICK_WEAK[i]}</span></div>
-        </div>`).join('')}
+  const shareCard = `<div class="card qk-hero">
+      <div class="kicker">가장 부족한 오행</div>
+      <div class="qk-hero-row">
+        <span class="qk-orb" style="color:${SER_COLOR[heroEl]};background:radial-gradient(circle at 50% 32%, ${SER_TINT[heroEl]}, transparent 74%)">${ELH[heroEl]}</span>
+        <div class="qk-hero-tx">
+          <b>${EL[heroEl]}(${ELH[heroEl]}) <em>${Math.round(sc.pct[heroEl])}%</em></b>
+          <span>${QUICK_WEAK[heroEl]}</span>
+        </div>
       </div>
-      <p class="note">${sc.pct[w0] <= 0 ? `${EL[w0]} 기운이 사주에 한 글자도 없습니다.` : `${EL[w0]} 기운이 가장 적습니다.`} 부족은 결핍이 아니라 <b>오늘 채우면 움직이는 자리</b>입니다.</p>
-    </div>`;
-
-  const fillCard = `<div class="card">
+      ${others.length ? `<div class="qk-second">함께 비어 있는 자리 — ${others.map(i => `<b>${EL[i]}(${ELH[i]}) ${Math.round(sc.pct[i])}%</b>`).join(' · ')}</div>` : ''}
+      <p class="note">부족은 결핍이 아니라, <b>오늘 채우면 움직이는 자리</b>입니다.</p>
+    </div>
+    <div class="card">
       <div class="kicker">오늘 채우는 기운 — ${EL[y]}(${ELH[y]})</div>
-      <h3 style="font-size:16px;margin:2px 0 10px">${EL_DATA[y].keyword}</h3>
+      <h3 class="qk-filltt">${EL_DATA[y].keyword}</h3>
       <div class="q-fill">
-        <div class="qf"><span class="k">행운의 색</span><b>${EL_DATA[y].daily.color}</b></div>
+        <div class="qf color"><span class="k">행운의 색</span><b>${EL_DATA[y].daily.color}</b></div>
         <div class="qf"><span class="k">행운의 숫자</span><b>${EL_DATA[y].numbers}</b></div>
         <div class="qf"><span class="k">행운의 방향</span><b>${QUICK_DIR[y]}</b><span class="d">${QUICK_PLACE[y]}</span></div>
-        <div class="qf wide"><span class="k">오늘 실천 1가지</span><b>${EL_DATA[y].cards[2].do}</b><span class="d">${EL_DATA[y].cards[2].title}</span></div>
       </div>
-      <p class="note">${y === w0
+      <div class="q-todo">
+        <span class="k">오늘 할 일 1줄</span>
+        <b>${EL_DATA[y].cards[2].do}</b>
+        <span class="d">${EL_DATA[y].cards[2].title}</span>
+      </div>
+      <p class="note">${heroEl === y
         ? `가장 비어 있는 ${EL[y]} 기운을 그대로 채웁니다. 한 번에 하나만, 오늘 하루만 해 보세요.`
         : `부족한 ${josa(EL[w0], ['은', '는'])} <b>왜 그런지</b>를 알려 주는 이유이고, 지금 채울 기운은 계절과 균형을 함께 본 <b>${EL[y]}</b>입니다. ${josa(EL[y], ['을', '를'])} 먼저 채우고 ${josa(EL[w0], ['은', '는'])} 그다음입니다.`}</p>
+    </div>`;
+
+  const includeChips = `<div class="qk-includes">
+      <span>① 오행 비율</span><span>② 부족한 오행</span><span>③ 색·숫자·방향</span><span>④ 오늘 할 일 1줄</span>
     </div>`;
 
   if (!acc){
@@ -4871,8 +4970,9 @@ function renderQuick(q){
       ${quickPillarTable(q)}
       <div class="card qpay">
         <div class="kicker">결과 열기 · ${won(SHOP.quick.price)}</div>
-        <h3 style="font-size:17px;margin:2px 0 8px">내 사주는 이미 계산해 두었습니다</h3>
-        <p class="small muted">열람 코드를 넣는 순간 오행 비율과 부족한 오행, 채우는 색·숫자·방향·실천이 열립니다.</p>
+        <h3 class="qk-paytt">내 사주는 이미 계산해 두었습니다</h3>
+        <p class="small muted">열람 코드를 넣는 순간, 아래 네 가지가 한 화면에 열립니다.</p>
+        ${includeChips}
         <ol class="q-steps">
           <li>아래 계좌로 <b>${won(SHOP.quick.price)}</b>을 입금하거나, 카페24에서 카드로 결제합니다.</li>
           <li>입금 확인 후 <b>문자로 열람 코드</b>를 보내 드립니다.</li>
@@ -4886,47 +4986,39 @@ function renderQuick(q){
           <button class="btn small gold" type="button" onclick="submitQuickCode()">열람하기</button>
         </div>
         <div class="pay-sub" style="margin-top:8px">
-          <a class="btn ghost small" href="${shopURL(SHOP.quick.no)}" target="_blank" rel="noopener">카페24 카드 결제 · ${won(SHOP.quick.price)}</a>
+          <a class="btn ghost small" href="${shopURL(SHOP.quick.no)}" target="_blank" rel="noopener">카페24 카드 결제</a>
           <a class="btn ghost small" href="${BANK.telHref}">문의 ${BANK.tel}</a>
         </div>
         <p class="t-hint">전체 9종 패키지나 오행 체크(1,500원)를 구매하셨다면, 그때 받으신 코드도 그대로 열립니다.</p>
       </div>
       <div class="card q-sample">
         <div class="kicker">결과는 이렇게 나옵니다 <span class="qs-tag">예시</span></div>
-        <div class="qs-line"><span>부족한 오행</span><b>수(水) 0% · 토(土) 12%</b></div>
         <div class="qs-line"><span>오행 비율</span><b>목 25% · 화 25% · 토 12% · 금 38% · 수 0%</b></div>
-        <div class="qs-line"><span>채우는 기운</span><b>서쪽 · 화이트 · 4·9 · 3분 정리 + 한 줄 기록</b></div>
+        <div class="qs-line"><span>가장 부족한 오행</span><b>수(水) 0%</b></div>
+        <div class="qs-line"><span>채우는 법</span><b>네이비 · 1·6 · 북쪽</b></div>
+        <div class="qs-line"><span>오늘 할 일</span><b>물 한 잔 곁에 두고 10분 걷기</b></div>
         <p class="note" style="margin:8px 0 0">위 숫자는 설명을 위한 예시입니다. 실제 결과는 입력하신 생년월일로 계산합니다.</p>
       </div>
       ${quickBookCard()}`;
   }
 
   return `${head}
-    <div class="card tight" style="margin-top:12px">
-      <div class="small" style="font-weight:700;color:var(--green)">${acc.name} · 열람 코드 확인</div>
-      <p class="note" style="margin:4px 0 0">${won(acc.price)} 상품이 열렸습니다. 부족한 오행은 <b>${weakNames}</b>입니다.</p>
+    <div class="qk-status">
+      <span class="qk-chip">열람 코드 확인</span>
+      <b>${acc.name}</b>
+      <span class="qk-sub">${won(acc.price)} · 부족한 오행 ${weakNames}</span>
     </div>
     ${quickPillarTable(q)}
-    <div class="card">
-      <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:8px">
-        <h3 style="font-size:15px">오행 비율</h3>
-        <span class="small dim" style="margin-left:auto">가장 많은 ${EL[sc.strongest]} ${Math.round(sc.pct[sc.strongest])}%</span>
-      </div>
+    <div class="card qk-ratio">
+      <div class="kicker">오행 비율</div>
+      <h3 class="qk-filltt">타고난 다섯 기운의 균형</h3>
+      <div class="qk-legend">${legend}</div>
       ${radarSVG(sc.pct)}
-      ${barsHTML(q)}
+      <p class="note">부족한 오행은 <b>이유</b>, 오늘 채울 기운은 <b>처방</b>입니다. 둘이 다를 때는 처방을 먼저 채웁니다.</p>
     </div>
-    ${weakCard}
-    ${fillCard}
-    <div class="card" style="background:rgba(165,131,60,.07);border-color:var(--line-gold)">
-      <h3 style="font-size:14.5px;margin-bottom:6px">오늘의 한 줄</h3>
-      <p class="small" style="margin:0">${josa(EL[w0], ['이', '가'])} 비어 있는 만큼, ${josa(EL[y], ['을', '를'])} 채우면 흐름이 틔웁니다. 오늘 ${EL_DATA[y].cards[2].do} 하나면 충분합니다.</p>
-    </div>
+    ${shareCard}
     ${quickBookCard()}
-    <div class="card">
-      <h3 style="font-size:14.5px;margin-bottom:6px">더 깊이 보시겠어요?</h3>
-      <p class="small muted">올해·내년 운세, 재물·사업·결혼·귀인, 토정비결, 오행 보완법 6대 설계까지 — 9가지 전체 진단은 1,500원부터입니다.</p>
-      <button class="btn ghost small" type="button" onclick="go('step1')">9가지 전체 사주 진단 보기</button>
-    </div>`;
+    <p class="qk-more">사주 전체가 궁금하시면 <button class="link" type="button" onclick="go('step1')">9가지 전체 사주 진단</button>도 있습니다 (1,500원~).</p>`;
 }
 
 /* ---------- 결과 전체 ---------- */
