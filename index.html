@@ -609,7 +609,7 @@ body.legal-open{overflow:hidden}
 }
 
 /* ============================================================
-   결제 안내(무통장 입금) · 시범 체험 · 쇼핑몰 링크
+   결제 안내(카드 결제) · 시범 체험 · 쇼핑몰 링크
    ============================================================ */
 .pay-head{margin-top:4px}
 .pay-total{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;border-bottom:1px dashed var(--line-gold);padding-bottom:9px;margin-bottom:7px}
@@ -662,7 +662,7 @@ body.legal-open{overflow:hidden}
 .t-code .btn{width:auto;flex:0 0 auto;padding:10px 16px}
 .t-hint{font-size:10.5px;color:var(--ink-3);margin:7px 0 0;line-height:1.5}
 
-/* 입금 확인 후 열람 코드 */
+/* 결제 완료 후 열람 코드 */
 .pay-code{margin-top:12px;border-color:var(--line-gold);background:linear-gradient(165deg,rgba(195,163,92,.10),var(--card) 58%)}
 .code-in{display:flex;gap:6px;margin-top:9px}
 .code-in input{flex:1;min-width:0;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-family:var(--sans);font-size:13.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
@@ -892,7 +892,7 @@ body.legal-open{overflow:hidden}
       <p class="tagline">자연의 지혜로 나를 채우고,<br>균형과 행복을 디자인합니다</p>
       <div class="ornament"><span>五行</span></div>
       <p class="lead">타고난 사주팔자의 오행을 만세력으로 읽고,<br><b>9가지 진단</b>으로 지금 필요한 균형을 설계합니다.</p>
-      <p class="price-line">오행 체크 <b>1,500원</b>부터 · 9종 전체 <b>25,000원</b></p>
+      <p class="price-line">오행 체크 <b>1,000원</b>부터 · 9종 전체 <b>25,000원</b></p>
     </div>
 
     <button class="btn" onclick="go('step1')">1분 진단 시작하기</button>
@@ -1212,7 +1212,7 @@ body.legal-open{overflow:hidden}
 
     <button class="btn" onclick="submitStep3()">결제하고 결과 보기</button>
     <div class="row" style="margin-top:10px"><button class="btn ghost small" onclick="go('step2')">← 이전</button></div>
-    <p class="note center" style="margin-top:12px">담은 금액으로 결제하시면 선택한 결과가 열립니다.<br>다음 화면에서 무통장 입금 계좌와 결제 안내를 확인하실 수 있습니다.</p>
+    <p class="note center" style="margin-top:12px">담은 금액으로 결제하시면 선택한 결과가 열립니다.<br>다음 화면에서 카드 결제 안내를 확인하실 수 있습니다.</p>
   </section>
 
   <!-- ================= 결제 안내 ================= -->
@@ -1225,7 +1225,7 @@ body.legal-open{overflow:hidden}
     <div class="progress"><i style="width:100%"></i></div>
 
     <h2>결제하고 결과 열기</h2>
-    <p class="small dim" style="margin-bottom:10px">담으신 메뉴와 금액을 확인하고 아래 계좌로 입금해 주세요.</p>
+    <p class="small dim" style="margin-bottom:10px">담으신 메뉴와 금액을 확인하고 카드로 결제해 주세요.</p>
 
     <div id="payBody"></div>
   </section>
@@ -2072,7 +2072,7 @@ function analyzeAll(input, answers, basis){
 </script>
 <script>
 /* ============================================================
-   SERENDI LIFE — 쇼핑몰(카페24 serendilife.kr) 실물 상품 · 입금 계좌 · 시범 운영 스위치
+   SERENDI LIFE — 쇼핑몰(카페24 serendilife.kr) 실물 상품 · 카드 결제 링크 · 시범 운영 스위치
    ============================================================ */
 /* ★★ 시범 운영 스위치 ★★
    정식 유료 오픈 때 TRIAL.enabled 를 false 로 바꾸면
@@ -2086,18 +2086,15 @@ const TRIAL = {
   codeHint: '체험 코드를 받으셨다면 여기에 넣어 주세요.'
 };
 
-/* 무통장 입금 계좌 (2026-11-29 기준) */
-const BANK = {
-  bank: '케이뱅크',
-  account: '100-161-007771',
-  holder: '이채영',
+/* 고객문의 (2026-12-09 카드 전용 전환 — 계좌 안내는 쓰지 않는다) */
+const CONTACT = {
   tel: '010-7116-9888',
   telHref: 'tel:01071169888',
   hours: '평일 10:00~17:00'
 };
 
 /* ★★ 정식 열람 코드 ★★
-   무통장 입금을 확인한 뒤 손님에게 문자로 보내는 코드입니다.
+   카드 결제가 확인된 뒤 손님에게 이메일·문자로 보내는 코드입니다.
    코드마다 정해진 메뉴만 열리고, 대소문자·띄어쓰기·하이픈은 구분하지 않습니다.
    (예: 'serendi-25', ' SERENDI25 ', 'Serendi 25' 모두 같은 코드)
    상품을 바꿔 팔 때는 이 표만 고치면 결제 화면·입력 판정에 함께 반영됩니다. */
@@ -4959,13 +4956,6 @@ function renderQuick(q){
     </div>`;
 
   if (!acc){
-    const acct = `<div class="acct">
-        <div class="acct-row"><span class="k">은행</span><b>${BANK.bank}</b></div>
-        <div class="acct-row"><span class="k">계좌번호</span><b class="num">${BANK.account}</b>
-          <button class="copy" type="button" onclick="copyAccount()" aria-label="계좌번호 복사">복사</button></div>
-        <div class="acct-row"><span class="k">예금주</span><b>${BANK.holder}</b></div>
-        <div class="acct-row"><span class="k">입금 금액</span><b class="num gold">${won(SHOP.quick.price)}</b></div>
-      </div>`;
     return `${head}
       ${quickPillarTable(q)}
       <div class="card qpay">
@@ -4974,11 +4964,11 @@ function renderQuick(q){
         <p class="small muted">열람 코드를 넣는 순간, 아래 네 가지가 한 화면에 열립니다.</p>
         ${includeChips}
         <ol class="q-steps">
-          <li>아래 계좌로 <b>${won(SHOP.quick.price)}</b>을 입금하거나, 카페24에서 카드로 결제합니다.</li>
-          <li>입금 확인 후 <b>문자로 열람 코드</b>를 보내 드립니다.</li>
+          <li>아래 <b>카드로 결제하기</b>를 누르면 카페24 주문서로 이동합니다. 결제는 <b>카드</b>로 진행됩니다.</li>
+          <li>결제가 완료되면 <b>이메일·문자로 열람 코드</b>를 보내 드립니다.</li>
           <li>받으신 코드를 아래에 넣으면 결과가 열립니다.</li>
         </ol>
-        ${acct}
+        <a class="btn gold" href="${shopURL(SHOP.quick.no)}" target="_blank" rel="noopener" style="width:100%;margin:2px 0 10px;text-decoration:none">카드로 결제하기 · ${won(SHOP.quick.price)}</a>
         <div class="code-in">
           <input id="quickCode" type="text" inputmode="latin" autocomplete="off" autocapitalize="characters"
                  placeholder="열람 코드" aria-label="열람 코드"
@@ -4986,10 +4976,10 @@ function renderQuick(q){
           <button class="btn small gold" type="button" onclick="submitQuickCode()">열람하기</button>
         </div>
         <div class="pay-sub" style="margin-top:8px">
-          <a class="btn ghost small" href="${shopURL(SHOP.quick.no)}" target="_blank" rel="noopener">카페24 카드 결제</a>
-          <a class="btn ghost small" href="${BANK.telHref}">문의 ${BANK.tel}</a>
+          <a class="btn ghost small" href="${shopURL(SHOP.set.no)}" target="_blank" rel="noopener">책+체크 세트 5,900원</a>
+          <a class="btn ghost small" href="${CONTACT.telHref}">문의 ${CONTACT.tel}</a>
         </div>
-        <p class="t-hint">전체 9종 패키지나 오행 체크(1,500원)를 구매하셨다면, 그때 받으신 코드도 그대로 열립니다.</p>
+        <p class="t-hint">전체 9종 패키지를 구매하셨다면 그때 받으신 코드도 그대로 열립니다. 카드 결제가 안 되거나 코드를 받지 못하셨다면 ${CONTACT.tel}로 문의해 주세요.</p>
       </div>
       <div class="card q-sample">
         <div class="kicker">결과는 이렇게 나옵니다 <span class="qs-tag">예시</span></div>
@@ -5376,7 +5366,7 @@ function addMenu(id){
   if (state.plan === 'full'){ toast('이미 전체 패키지에 포함되어 있습니다.'); return; }
   /* 열람 코드로 연 경우 — 잠긴 메뉴는 결제(추가 코드)로만 열린다 */
   if (state.access){
-    toast(`추가 메뉴는 입금 후 문자로 받으신 열람 코드로 열립니다. 문의 ${typeof BANK !== 'undefined' ? BANK.tel : '010-7116-9888'}`);
+    toast(`추가 메뉴는 결제 후 이메일·문자로 받으신 열람 코드로 열립니다. 문의 ${typeof CONTACT !== 'undefined' ? CONTACT.tel : '010-7116-9888'}`);
     return;
   }
   if (state.selected.indexOf(id) < 0) state.selected.push(id);
@@ -5496,7 +5486,7 @@ function submitQuickCode(){
   }
   const ok = c.quick || c.plan === 'full' || (c.menus && c.menus.indexOf('ohaeng') >= 0);
   if (!ok){
-    toast(`이 코드는 다른 메뉴용입니다. 문의 ${BANK.tel}`);
+    toast(`이 코드는 다른 메뉴용입니다. 문의 ${CONTACT.tel}`);
     return;
   }
   state.quickAccess = { code: c.code, name: c.name, price: c.price };
@@ -5648,7 +5638,7 @@ if (typeof globalThis !== 'undefined'){
 </script>
 <script>
 /* ============================================================
-   SERENDI LIFE — 결제 안내(무통장 입금) · 시범 체험 화면
+   SERENDI LIFE — 결제 안내(카드 결제 · 카페24 주문서 링크) · 시범 체험 화면
    시범 운영 스위치는 src/shop.js 의 TRIAL.enabled 하나로 켜고 끕니다.
    ============================================================ */
 
@@ -5714,30 +5704,27 @@ function renderPay(){
     </div>
 
     <div class="card pay-bank">
-      <div class="pb-cap"><span class="badge">무통장 입금</span><span class="small dim">${BANK.bank} · 예금주 ${BANK.holder}</span></div>
+      <div class="pb-cap"><span class="badge">카드 결제</span><span class="small dim">카페24 주문서에서 결제합니다</span></div>
+      <p class="note" style="margin-top:2px">결제는 <b>카드</b>로 진행됩니다. 아래 버튼을 누르면 카페24 주문서로 이동합니다.</p>
       <div class="acct">
-        <div class="acct-row"><span class="k">은행</span><b>${BANK.bank}</b></div>
-        <div class="acct-row"><span class="k">계좌번호</span><b class="num">${BANK.account}</b>
-          <button class="copy" type="button" onclick="copyAccount()" aria-label="계좌번호 복사">복사</button></div>
-        <div class="acct-row"><span class="k">예금주</span><b>${BANK.holder}</b></div>
-        <div class="acct-row"><span class="k">입금 금액</span><b class="num gold">${won(it.total)}</b></div>
+        <div class="acct-row"><span class="k">결제 상품</span><b>${shop.name}</b></div>
+        <div class="acct-row"><span class="k">결제 금액</span><b class="num gold">${won(shop.price)}</b></div>
       </div>
-      <p class="note">입금자명은 신청하실 때 적으신 이름으로 넣어 주세요. 입금 확인 후 아래 <b>열람 코드</b>를 문자로 보내 드립니다.</p>
+      ${(!shop.onlyBasic && !full) ? `<p class="note">담으신 구성은 ${won(it.total)}입니다. 다만 카페24에는 개별 메뉴 단품 상품이 없어 <b>전체 9종 패키지(${won(shop.price)})</b> 주문서로 이동합니다. 개별 메뉴만 결제하시려면 문의해 주세요.</p>` : ''}
+      <p class="note"><b>결제가 완료되면 이메일·문자로 열람 코드를 보내 드립니다.</b> 받으신 코드를 아래에 넣으면 선택하신 결과가 열립니다.</p>
       <div class="pay-cta">
-        ${TRIAL.enabled
-          ? `<button class="btn" type="button" onclick="openPaidResult()">입금했어요 · 결과 열기</button>`
-          : `<button class="btn" type="button" onclick="focusAccessCode()">문자로 받은 열람 코드 넣기 ↓</button>`}
+        <a class="btn" href="${shop.url}" target="_blank" rel="noopener">카드로 결제하고 결과 열기 →</a>
         <div class="pay-sub">
-          <a class="btn ghost small" href="${shop.url}" target="_blank" rel="noopener">카페24 카드 주문</a>
-          <a class="btn ghost small" href="${BANK.telHref}">문의 ${BANK.tel}</a>
+          <button class="btn ghost small" type="button" onclick="focusAccessCode()">열람 코드 넣기 ↓</button>
+          <a class="btn ghost small" href="${CONTACT.telHref}">문의 ${CONTACT.tel}</a>
         </div>
       </div>
-      <p class="note center" style="margin:8px 0 0">카드 주문은 카페24 <b>${shop.name}</b>(${won(shop.price)})으로 이어집니다.${!shop.onlyBasic && !full ? ' 개별 메뉴는 무통장 입금으로 신청해 주세요.' : ''}<br>문의 ${BANK.tel} · ${BANK.hours}</p>
+      <p class="note center" style="margin:8px 0 0">최종 결제 금액은 카페24 주문서에서 확인해 주세요.<br>결제·열람 문의 ${CONTACT.tel} · ${CONTACT.hours}</p>
     </div>
 
     <div class="card pay-code" id="accessBox">
-      <div class="pb-cap"><span class="badge">입금 확인 후 열람 코드 입력</span><span class="small dim">문자로 보내 드립니다</span></div>
-      <p class="note" style="margin-top:0">${BANK.bank} 입금 후 <b>${BANK.tel}</b>로 <b>입금자명·생년월일</b>을 보내주시면 열람 코드를 문자로 보내드려요.</p>
+      <div class="pb-cap"><span class="badge">열람 코드 입력</span><span class="small dim">결제 완료 후 이메일·문자로 보내 드립니다</span></div>
+      <p class="note" style="margin-top:0">결제 확인 후 보내 드린 열람 코드를 넣어 주세요. 코드를 받지 못하셨다면 <b>${CONTACT.tel}</b>로 <b>주문자명·생년월일</b>을 보내 주시면 다시 보내 드립니다.</p>
       <div class="code-in">
         <input id="accessCode" type="text" inputmode="latin" autocomplete="off" autocapitalize="characters"
                placeholder="열람 코드" aria-label="열람 코드"
@@ -5752,28 +5739,6 @@ function renderPay(){
     <div class="row" style="margin-top:12px"><button class="btn ghost small" type="button" onclick="go('step3')">← 이전</button></div>
     <p class="note center" style="margin-top:10px">결제·환불 기준은 <button class="link" type="button" onclick="openLegal('refund')">환불·청약철회 안내</button>를 확인해 주세요.</p>
   `;
-}
-
-/* 계좌번호 복사 — 클립보드 API가 막힌 환경(파일로 열기 등)에서는 예비 방식 */
-function copyAccount(){
-  const text = BANK.account;
-  const done = () => toast(`${BANK.bank} ${text} 를 복사했습니다.`);
-  const fallback = () => {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed';
-    ta.style.top = '-1000px';
-    document.body.appendChild(ta);
-    ta.select();
-    let ok = false;
-    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-    document.body.removeChild(ta);
-    if (ok) done(); else toast(`계좌번호 ${text} · 길게 눌러 복사해 주세요.`);
-  };
-  if (navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text).then(done).catch(fallback);
-  } else fallback();
 }
 
 /* 시범 체험 — 결제 없이 9종 전체 열람 */
@@ -5799,7 +5764,7 @@ function submitTrialCode(){
   }
 }
 
-/* 무통장 입금 후 결과 열기 (시범 운영 중에만 — 정식 모드에서는 열람 코드로만 열린다) */
+/* 결제 후 결과 열기 (시범 운영 중에만 — 정식 모드에서는 열람 코드로만 열린다) */
 function openPaidResult(){
   if (!TRIAL.enabled){ focusAccessCode(); return; }
   state.trial = false;
@@ -5807,7 +5772,7 @@ function openPaidResult(){
   state.access = null;
   buildAndRender(true);
   go('result');
-  toast('시범 운영 중이라 지금 바로 열람됩니다. 정식 오픈 후에는 입금 확인 뒤 문자로 보내 드리는 열람 코드로 열립니다.');
+  toast('시범 운영 중이라 지금 바로 열람됩니다. 정식 오픈 후에는 카드 결제 확인 뒤 이메일·문자로 보내 드리는 열람 코드로 열립니다.');
 }
 
 /* 열람 코드 입력창으로 이동 */
@@ -5816,7 +5781,7 @@ function focusAccessCode(){
   if (box) box.scrollIntoView({ block: 'center', behavior: 'smooth' });
   const inp = $('accessCode');
   if (inp) setTimeout(() => inp.focus(), 350);
-  toast('입금 확인 후 문자로 받으신 열람 코드를 넣어 주세요.');
+  toast('결제 완료 후 이메일·문자로 받으신 열람 코드를 넣어 주세요.');
 }
 
 /* 열람 코드 확인 → 코드에 해당하는 메뉴만 연다 */
