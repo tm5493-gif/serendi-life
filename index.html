@@ -2145,7 +2145,9 @@ const ACCESS_CODES = [
   { code: 'OHAENG1000', name: '내 부족한 오행 체크', price: 1000, quick: true },
   /* 커피 한 잔 프로젝트 세트 5,900원 — 전자책 + 오행 체크 */
   { code: 'SET5900', name: '《행운 설계도》 + 오행 체크 세트', price: 5900, quick: true, book: true },
-  { code: 'COFFEE5900', name: '《행운 설계도》 + 오행 체크 세트', price: 5900, quick: true, book: true }
+  { code: 'COFFEE5900', name: '《행운 설계도》 + 오행 체크 세트', price: 5900, quick: true, book: true },
+  /* 크몽 10,000원 세트 전용 — 같은 권한(1분 체크 + 책), 표시명에 5,900원을 드러내지 않는다 */
+  { code: 'KMONG10000', name: '《행운 설계도》 + 오행 체크 세트 (크몽)', price: 10000, quick: true, book: true }
 ];
 /* 대소문자·띄어쓰기·하이픈 제거해서 비교 */
 function normalizeCode(v){ return String(v == null ? '' : v).toUpperCase().replace(/[\s\-_]/g, ''); }
@@ -4909,7 +4911,18 @@ function quickPillarTable(q){
     </div>
   </div>`;
 }
-function quickBookCard(){
+function quickBookCard(acc){
+  /* 책이 포함된 코드로 연 경우(세트·크몽) 이미 책을 가진 손님이라 판매 버튼을 달지 않는다.
+     특히 크몽 10,000원처럼 세트 가격(5,900원)보다 비싸게 산 손님에게 더 싼 세트를
+     권하는 꼴이 되지 않도록, 표시명은 코드 이름만 보여 준다. */
+  const ownsBook = !!(acc && acc.book);
+  const acts = ownsBook ? '' : `<div class="bk-acts">
+      <a class="btn small gold" href="${shopURL(SHOP.book.no)}" target="_blank" rel="noopener">전자책 4,900원</a>
+      <a class="btn small ghost" href="${shopURL(SHOP.set.no)}" target="_blank" rel="noopener">책+체크 세트 5,900원</a>
+    </div>`;
+  const note = ownsBook
+    ? '《행운 설계도》 전자책은 함께 받으셨습니다. 받으신 PDF에서 더 깊이 볼 수 있습니다.'
+    : '커피 한 잔 값(5,900원)으로 책과 오행 체크를 함께 — 세트에는 열람 코드가 포함되어 있습니다.';
   return `<div class="card book-cta">
     <div class="bk-cap">《행운 설계도》 · 이채영 지음 · 184쪽 PDF</div>
     <h3 class="bk-tt">오늘 한 가지로 부족하다면, 책에서 더 깊이</h3>
@@ -4918,11 +4931,8 @@ function quickBookCard(){
       <li><b>8 · 30 · 100일</b> — 한 번에 하나씩, 체질이 되는 리듬</li>
       <li><b>200가지 질문</b> — 내 결핍 에너지를 찾는 셀프 진단</li>
     </ul>
-    <div class="bk-acts">
-      <a class="btn small gold" href="${shopURL(SHOP.book.no)}" target="_blank" rel="noopener">전자책 4,900원</a>
-      <a class="btn small ghost" href="${shopURL(SHOP.set.no)}" target="_blank" rel="noopener">책+체크 세트 5,900원</a>
-    </div>
-    <p class="bk-note">커피 한 잔 값(5,900원)으로 책과 오행 체크를 함께 — 세트에는 열람 코드가 포함되어 있습니다.</p>
+    ${acts}
+    <p class="bk-note">${note}</p>
   </div>`;
 }
 function renderQuick(q){
@@ -5032,7 +5042,7 @@ function renderQuick(q){
       <p class="note">부족한 오행은 <b>이유</b>, 오늘 채울 기운은 <b>처방</b>입니다. 둘이 다를 때는 처방을 먼저 채웁니다.</p>
     </div>
     ${shareCard}
-    ${quickBookCard()}
+    ${quickBookCard(acc)}
     <p class="qk-more">사주 전체가 궁금하시면 <button class="link" type="button" onclick="go('step1')">9가지 전체 사주 진단</button>도 있습니다 (1,500원~).</p>`;
 }
 
@@ -5514,7 +5524,7 @@ function submitQuickCode(){
     toast(`이 코드는 다른 메뉴용입니다. 문의 ${CONTACT.tel}`);
     return;
   }
-  state.quickAccess = { code: c.code, name: c.name, price: c.price };
+  state.quickAccess = { code: c.code, name: c.name, price: c.price, book: !!c.book };
   renderQuickResult();
   toast(`열람 코드 확인 — ${c.name} 결과가 열렸습니다.`);
 }
@@ -5825,7 +5835,7 @@ function submitAccessCode(){
   if (c.quick && !c.menus && !c.plan){
     /* 1,000원 오행 체크·5,900원 세트 — 9가지 메뉴가 아닌 초간단 모드 코드.
        9가지 결제 화면에서 넣어도 이 코드는 1분 체크 화면으로 안내한다. */
-    state.quickAccess = { code: c.code, name: c.name, price: c.price };
+    state.quickAccess = { code: c.code, name: c.name, price: c.price, book: !!c.book };
     if (!state.quickInput){
       toast(`코드 확인 — ${c.name}. 생년월일을 넣으면 결과가 열립니다.`);
       startQuick();
